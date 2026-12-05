@@ -65,20 +65,14 @@
 .gas-map-callout rect{fill:var(--paper);fill-opacity:.97;stroke:#c7cfca;stroke-width:1}
 .gas-map-callout[role=button]:focus{outline:none}
 .gas-map-callout[role=button]:focus-visible rect{stroke:var(--teal);stroke-width:2}
-.gas-ni-callout .gas-route-value{stroke:none}
-.gas-north-south-callout .gas-map-callout-label{fill:var(--gas-cross-border);font-size:9px}
-.gas-north-south-callout .gas-route-value{font-size:23px;stroke:none}
-.gas-north-south-callout .gas-map-callout-note{font-size:9px}
+.gas-north-south-callout .gas-map-callout-label{fill:var(--gas-cross-border)}
 .gas-map-callout-label{font:700 10px Arial,sans-serif;letter-spacing:1px;fill:var(--gas-import)}
 .gas-map-callout-value{font:34px Georgia,serif;fill:var(--ink);letter-spacing:-.5px}
 .gas-map-unit{font:12px Arial,sans-serif;letter-spacing:0;fill:var(--gas-muted)}
 .gas-map-callout-note{font:10px Arial,sans-serif;fill:var(--gas-muted)}
 .gas-corrib-callout .gas-map-callout-label{fill:var(--teal)}
-.gas-roi-callout .gas-map-callout-value{font-size:30px}
 .gas-map-leader{fill:none;stroke:#93a59b;stroke-width:1}
 .gas-pipe-label{font:700 10px Arial,sans-serif;fill:var(--gas-import);letter-spacing:1px;paint-order:stroke;stroke:var(--background);stroke-width:4;stroke-linejoin:round}
-.gas-route-value{font:21px Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:var(--background);stroke-width:5;stroke-linejoin:round}
-.gas-route-value tspan{font:11px Arial,sans-serif}
 .gas-place-labels{font:12px Arial,sans-serif;fill:#435e57;pointer-events:none}
 .gas-place-labels text{paint-order:stroke;stroke:var(--background);stroke-width:3;stroke-linejoin:round}
 .gas-place-labels circle{fill:#698174}

@@ -121,7 +121,7 @@ def estimates(data):
             if 'regional' in basis else basis['dispatchEstimateHours'] for region in ['ni', 'roi']}
 
 
-def publish(store, snapshots, *, target=None, now=None, warnings=None, pending_days=None, checked_days=None):
+def publish(store, snapshots, *, target=None, now=None, warnings=None, pending_days=None, checked_days=None, backlog_cursor=None):
     now = now or datetime.now(UTC)
     prepared = [deepcopy(validate(original)) for original in snapshots]
     manifest = store.get_json(MANIFEST) or dict(schema=1, days=[], latest=None)
@@ -193,6 +193,7 @@ def publish(store, snapshots, *, target=None, now=None, warnings=None, pending_d
         targetGasDay=target_day, targetComplete=target_complete, latestGasDay=latest,
         outcome='updated' if changed else 'waiting' if pending else 'unchanged',
         changedDays=sorted(changed), lastError=None,
+        backlogCursor=backlog_cursor if backlog_cursor is not None else previous_status.get('backlogCursor', ''),
         waitingForSource=next((row for row in pending_days if row['gasDay'] == target_day), None),
         pending=pending, pendingDays=pending_days, incompleteDays=incomplete, warnings=warnings or [])
     public_keys = ['lastAttempt','lastChecked','lastSuccess','lastComplete','lastDataChange','lastDateAdvance',
@@ -261,11 +262,8 @@ def collect_and_publish(store,target,cache,revision_days=7,offline=False,*,now=N
             print(f'Gas day {day}: unavailable ({type(error).__name__}: {error}); retaining any accepted edition.',flush=True)
     if not snapshots:raise errors[0]
     manifest=publish(store,snapshots,target=target,now=now,warnings=warnings,pending_days=pending_days,
-                     checked_days=[day.isoformat() for day in days])
-    if len(days)>revision_days:
-        status=store.get_json(STATUS)
-        status['backlogCursor']=days[-1].isoformat()
-        store.put_json(STATUS,status)
+                     checked_days=[day.isoformat() for day in days],
+                     backlog_cursor=days[-1].isoformat() if len(days)>revision_days else None)
     return manifest
 
 
