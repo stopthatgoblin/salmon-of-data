@@ -11,6 +11,7 @@ const validDate = (value: string | null): value is string => !!value && /^\d{4}-
   && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
 const checkTime = (value: string | null | undefined) => value && Number.isFinite(Date.parse(value)) ? new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Dublin',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZoneName:'short'}).format(new Date(value)).replace('GMT+0','GMT') : null;
 const label = (value: string) => new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z'));
+const displayDate = (value: string) => new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z'));
 
 export default function GasLiveDashboard() {
   const [snapshot,setSnapshot] = useState<GasSnapshot | null>(null);
@@ -117,7 +118,8 @@ export default function GasLiveDashboard() {
       <button type="button" className="gas-return-latest" disabled={loading||!selected} onClick={()=>choose(null)}>Latest</button>
       </div><p role="status">{loading?'Loading…':message}</p></div>
     </details>
-    {manifest&&<p className="gas-check-status">{checkTime(manifest.lastChecked||manifest.lastAttempt)&&<>Last checked: {checkTime(manifest.lastChecked||manifest.lastAttempt)}.</>} {checkTime(manifest.lastDataChange)&&<>Data last changed: {checkTime(manifest.lastDataChange)}.</>}</p>}
+    <p className="gas-display-date">Data shown for <time dateTime={snapshot.gasDay}>{displayDate(snapshot.gasDay)}</time></p>
   </>;
-  return <IrelandGasDashboard snapshot={snapshot} controls={controls}/>;
+  const updateStatus=manifest&&<p className="gas-check-status">{checkTime(manifest.lastChecked||manifest.lastAttempt)&&<>Last checked: {checkTime(manifest.lastChecked||manifest.lastAttempt)}.</>} {checkTime(manifest.lastDataChange)&&<>Data last changed: {checkTime(manifest.lastDataChange)}.</>}</p>;
+  return <IrelandGasDashboard snapshot={snapshot} controls={controls} updateStatus={updateStatus}/>;
 }
