@@ -1,0 +1,79 @@
+{
+  "checkedAt": "2026-12-05",
+  "metricsUpdated": {
+    "hiring": [
+      {
+        "date": "2026-09-01",
+        "value": 90.808585,
+        "previousValue": 89.476926
+      },
+      {
+        "date": "2026-10-01",
+        "value": 92.824835
+      }
+    ],
+    "employment": [
+      {
+        "date": "2026-09-01",
+        "value": 107.539406,
+        "previousValue": 107.503187
+      },
+      {
+        "date": "2026-10-01",
+        "value": 107.746711,
+        "previousValue": 107.703112
+      },
+      {
+        "date": "2026-11-01",
+        "value": 107.887528
+      }
+    ],
+    "real-pay": [
+      {
+        "date": "2026-09-01",
+        "value": 104.010153,
+        "previousValue": 104.03272
+      },
+      {
+        "date": "2026-10-01",
+        "value": 103.804509,
+        "previousValue": 104.006901
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.bls.gov/news.release/jolts.t02.htm",
+      "note": "Seasonally adjusted hires rates, including revised September."
+    },
+    {
+      "url": "https://www.bls.gov/news.release/empsit.t17.htm",
+      "note": "Professional, scientific and technical and total private payrolls, including revisions."
+    },
+    {
+      "url": "https://fred.stlouisfed.org/data/CES6000000003",
+      "note": "Revised earnings; November $46.23 awaits November CPI."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/US/aggregate_job_postings_US.csv",
+      "sha256": "4087dc63e3686d4b2b8a309e76138cd377b59e9a5d7347e18a62d4ec731fb47b",
+      "note": "Byte-identical to 22 November archived capture."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/US/job_postings_by_sector_US.csv",
+      "sha256": "aff050a6983bc8d31619f69c3e36f03bc7f3bf7cea56f1a8ae25bee097e001a5",
+      "note": "Byte-identical to 22 November archived capture."
+    }
+  ],
+  "checks": {
+    "recruitment": "Both public Indeed CSVs retrieved on 5 December and are byte-identical to the 22 November captures; latest observation remains 13 November.",
+    "graduates": "Source downloads inaccessible; not verified.",
+    "canada": "Q3 release scheduled 15 December.",
+    "realPay": "September and October earnings revised; November CPI due 10 December.",
+    "method": "Published recent values transcribed over retained full historical captures; not a full source revision audit."
+  },
+  "frozenFileSha256": {
+    "public/data/scenarios-v1.json": "cd638ec629827e0c533ea5e2cdcd9bbfb330f4362e256f0b76dc620be45d45fe",
+    "public/data/ai/frozen-metrics-v1.json": "93a384e2b0ec76018614152ca1f5065477ae0e09a3246488eefabe6f41fa0dd8"
+  }
+}

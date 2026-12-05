@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-22",
+  "asOf": "2026-12-05",
   "version": 1,
   "metrics": [
     {
@@ -577,7 +577,11 @@
         },
         {
           "date": "2026-10",
-          "value": 133.9
+          "value": 133.7
+        },
+        {
+          "date": "2026-11",
+          "value": 132.0
         }
       ],
       "frequency": "Monthly",
@@ -591,8 +595,8 @@
       "peak": "2027-06",
       "historyStart": "1990-01",
       "latest": {
-        "date": "2026-10",
-        "value": 133.9
+        "date": "2026-11",
+        "value": 132.0
       },
       "anchor": {
         "date": "2026-08",
@@ -1243,6 +1247,10 @@
         {
           "date": "2026-10",
           "value": 489.0
+        },
+        {
+          "date": "2026-11",
+          "value": 512.0
         }
       ],
       "frequency": "Monthly",
@@ -1256,8 +1264,8 @@
       "peak": "2027-06",
       "historyStart": "1960-01",
       "latest": {
-        "date": "2026-10",
-        "value": 489.0
+        "date": "2026-11",
+        "value": 512.0
       },
       "analogues": [
         {
@@ -1925,7 +1933,11 @@
         },
         {
           "date": "2026-10",
-          "value": 226.5
+          "value": 220.3
+        },
+        {
+          "date": "2026-11",
+          "value": 211.8
         }
       ],
       "frequency": "Monthly",
@@ -1939,8 +1951,8 @@
       "peak": "2027-06",
       "historyStart": "1960-01",
       "latest": {
-        "date": "2026-10",
-        "value": 226.5
+        "date": "2026-11",
+        "value": 211.8
       },
       "analogues": [
         {
@@ -2609,6 +2621,10 @@
         {
           "date": "2026-10",
           "value": 0.43
+        },
+        {
+          "date": "2026-11",
+          "value": 0.39
         }
       ],
       "frequency": "Monthly",
@@ -2622,8 +2638,8 @@
       "peak": "2027-06",
       "historyStart": "1960-01",
       "latest": {
-        "date": "2026-10",
-        "value": 0.43
+        "date": "2026-11",
+        "value": 0.39
       },
       "analogues": [
         {
@@ -3291,7 +3307,11 @@
         },
         {
           "date": "2026-10",
-          "value": 1120.0
+          "value": 1125.0
+        },
+        {
+          "date": "2026-11",
+          "value": 1086.0
         }
       ],
       "frequency": "Monthly",
@@ -3305,8 +3325,8 @@
       "peak": "2027-09",
       "historyStart": "1960-01",
       "latest": {
-        "date": "2026-10",
-        "value": 1120.0
+        "date": "2026-11",
+        "value": 1086.0
       },
       "analogues": [
         {
@@ -3975,6 +3995,10 @@
         {
           "date": "2026-10",
           "value": 3.63
+        },
+        {
+          "date": "2026-11",
+          "value": 3.32
         }
       ],
       "frequency": "Monthly",
@@ -3988,8 +4012,8 @@
       "peak": "2027-06",
       "historyStart": "1960-01",
       "latest": {
-        "date": "2026-10",
-        "value": 3.63
+        "date": "2026-11",
+        "value": 3.32
       },
       "analogues": [
         {
@@ -5307,6 +5331,10 @@
         {
           "date": "2026-09",
           "value": 2.0
+        },
+        {
+          "date": "2026-10",
+          "value": 2.2
         }
       ],
       "frequency": "Monthly \u00b7 three-month seasons",
@@ -5320,8 +5348,8 @@
       "climate": true,
       "historyStart": "1950-01",
       "latest": {
-        "date": "2026-09",
-        "value": 2.0
+        "date": "2026-10",
+        "value": 2.2
       },
       "anchor": {
         "date": "2026-07",
@@ -5799,6 +5827,24 @@
       "note": "ONS D7BU: October 2026 food and non-alcoholic beverages index.",
       "name": "ONS D7BU",
       "downloadUrl": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bu/mm23/data"
+    },
+    {
+      "name": "World Bank December 2026 Pink Sheet",
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "retrievedOn": "2026-12-05",
+      "note": "Published September\u2013November table values transcribed; October maize and palm revised."
+    },
+    {
+      "name": "FAO Food Price Index",
+      "url": "https://www.fao.org/worldfoodsituation/foodpricesindex",
+      "retrievedOn": "2026-12-05",
+      "note": "November 132.0; October 133.7 inferred from published 1.7-point decline in rounded headline values."
+    },
+    {
+      "name": "NOAA RONI",
+      "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/",
+      "retrievedOn": "2026-12-05",
+      "note": "September\u2013November season 2.2\u00b0C, dated to October."
     }
   ]
 }

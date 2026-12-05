@@ -11794,7 +11794,11 @@
         },
         {
           "date": "2026-09-01",
-          "value": 89.476926
+          "value": 90.808585
+        },
+        {
+          "date": "2026-10-01",
+          "value": 92.824835
         }
       ],
       "country": "United States",
@@ -11807,12 +11811,12 @@
       "components": [
         {
           "label": "Professional & business",
-          "value": "4.13%",
+          "value": "4.37%",
           "detail": "Hires per employee · 3-month mean"
         },
         {
           "label": "Total private sector",
-          "value": "3.63%",
+          "value": "3.70%",
           "detail": "Hires per employee · 3-month mean"
         }
       ],
@@ -11829,7 +11833,7 @@
         89.140185,
         74.283488
       ],
-      "actualsUpdatedAt": "2026-11-06"
+      "actualsUpdatedAt": "2026-12-05"
     },
     {
       "id": "employment",
@@ -12414,11 +12418,15 @@
         },
         {
           "date": "2026-09-01",
-          "value": 107.503187
+          "value": 107.539406
         },
         {
           "date": "2026-10-01",
-          "value": 107.703112
+          "value": 107.746711
+        },
+        {
+          "date": "2026-11-01",
+          "value": 107.887528
         }
       ],
       "country": "United States",
@@ -12433,7 +12441,7 @@
       "components": [
         {
           "label": "Sector payroll jobs",
-          "value": "10.88m",
+          "value": "10.89m",
           "detail": "Actual headcount level · latest month"
         },
         {
@@ -12455,7 +12463,7 @@
         104.257843,
         96.734081
       ],
-      "actualsUpdatedAt": "2026-11-06"
+      "actualsUpdatedAt": "2026-12-05"
     },
     {
       "id": "real-pay",
@@ -13036,11 +13044,11 @@
         },
         {
           "date": "2026-09-01",
-          "value": 104.03272
+          "value": 104.010153
         },
         {
           "date": "2026-10-01",
-          "value": 104.006901
+          "value": 103.804509
         }
       ],
       "country": "United States",
@@ -13066,7 +13074,7 @@
         100.950948,
         93.665828
       ],
-      "actualsUpdatedAt": "2026-11-16"
+      "actualsUpdatedAt": "2026-12-05"
     },
     {
       "id": "canada-vacancies",
@@ -13488,6 +13496,6 @@
       ]
     }
   ],
-  "actualsUpdatedAt": "2026-11-22",
+  "actualsUpdatedAt": "2026-12-05",
   "actualsReviewedAt": "2026-11-22"
 }

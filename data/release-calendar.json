@@ -1,86 +1,7 @@
 {
-  "checkedAt": "2026-11-22",
-  "through": "2026-12-31",
+  "checkedAt": "2026-12-05",
+  "through": "2027-01-31",
   "entries": [
-    {
-      "tracker": "el-nino",
-      "frequency": "monthly",
-      "date": null,
-      "title": "NOAA Relative Oceanic Niño Index",
-      "metrics": [
-        "El Niño"
-      ],
-      "sourceUrl": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/",
-      "referencePeriod": "September–November 2026",
-      "time": null,
-      "status": "By the 5th",
-      "checkedAt": "2026-11-22",
-      "month": "2026-12",
-      "note": "NOAA states that the RONI table is updated by the fifth of each month; this is a release window, not a confirmed publication day."
-    },
-    {
-      "date": "2026-12-01",
-      "title": "US job openings and labour turnover",
-      "referencePeriod": "October 2026",
-      "metrics": [
-        "Actual hiring"
-      ],
-      "sourceUrl": "https://www.bls.gov/schedule/news_release/jolts.htm",
-      "time": "10:00 US Eastern",
-      "status": "Confirmed",
-      "tracker": "ai",
-      "frequency": "monthly",
-      "checkedAt": "2026-11-22"
-    },
-    {
-      "tracker": "el-nino",
-      "frequency": "monthly",
-      "date": "2026-12-02",
-      "title": "World Bank commodity prices",
-      "metrics": [
-        "Rice",
-        "Maize",
-        "Sugar",
-        "Palm oil",
-        "Coffee"
-      ],
-      "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets",
-      "referencePeriod": "November 2026",
-      "time": null,
-      "status": "Confirmed",
-      "checkedAt": "2026-11-22",
-      "month": "2026-12",
-      "note": "Next update confirmed by the World Bank."
-    },
-    {
-      "tracker": "el-nino",
-      "frequency": "monthly",
-      "date": "2026-12-04",
-      "title": "FAO Food Price Index",
-      "metrics": [
-        "Food basket"
-      ],
-      "sourceUrl": "https://www.fao.org/statistics/data-releases",
-      "referencePeriod": "November 2026",
-      "time": null,
-      "status": "Confirmed",
-      "checkedAt": "2026-11-22"
-    },
-    {
-      "date": "2026-12-04",
-      "title": "US employment situation",
-      "referencePeriod": "November 2026",
-      "metrics": [
-        "Employment",
-        "Real pay · earnings input"
-      ],
-      "sourceUrl": "https://www.bls.gov/schedule/news_release/empsit.htm",
-      "time": "08:30 US Eastern",
-      "status": "Confirmed",
-      "tracker": "ai",
-      "frequency": "monthly",
-      "checkedAt": "2026-11-22"
-    },
     {
       "tracker": "el-nino",
       "frequency": "monthly",
@@ -137,9 +58,134 @@
       "time": "07:00 UK time",
       "status": "Confirmed",
       "checkedAt": "2026-11-22"
+    },
+    {
+      "tracker": "el-nino",
+      "frequency": "monthly",
+      "date": null,
+      "month": "2027-01",
+      "title": "NOAA ENSO Diagnostic Discussion",
+      "referencePeriod": "December 2026 conditions and outlook",
+      "metrics": [
+        "El Niño outlook"
+      ],
+      "sourceUrl": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.html",
+      "time": null,
+      "status": "Expected",
+      "checkedAt": "2026-12-05",
+      "note": "Monthly discussion; exact date unconfirmed."
+    },
+    {
+      "tracker": "el-nino",
+      "frequency": "monthly",
+      "date": null,
+      "month": "2027-01",
+      "title": "NOAA Relative Oceanic Niño Index",
+      "referencePeriod": "October–December 2026",
+      "metrics": [
+        "El Niño"
+      ],
+      "sourceUrl": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/",
+      "time": null,
+      "status": "By the 5th",
+      "checkedAt": "2026-12-05",
+      "note": "NOAA updates the table by the fifth; exact day unconfirmed."
+    },
+    {
+      "tracker": "el-nino",
+      "frequency": "monthly",
+      "date": null,
+      "month": "2027-01",
+      "title": "UK consumer prices",
+      "referencePeriod": "December 2026",
+      "metrics": [
+        "UK groceries"
+      ],
+      "sourceUrl": "https://www.ons.gov.uk/releasecalendar",
+      "time": null,
+      "status": "Expected",
+      "checkedAt": "2026-12-05",
+      "note": "January publication expected; exact date to be confirmed."
+    },
+    {
+      "tracker": "el-nino",
+      "frequency": "monthly",
+      "date": null,
+      "month": "2027-01",
+      "title": "World Bank commodity prices",
+      "referencePeriod": "December 2026",
+      "metrics": [
+        "Rice",
+        "Maize",
+        "Sugar",
+        "Palm oil",
+        "Coffee"
+      ],
+      "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets",
+      "time": null,
+      "status": "Expected",
+      "checkedAt": "2026-12-05",
+      "note": "Monthly release; exact date unconfirmed."
+    },
+    {
+      "tracker": "ai",
+      "frequency": "monthly",
+      "date": "2027-01-05",
+      "title": "US job openings and labour turnover",
+      "referencePeriod": "November 2026",
+      "metrics": [
+        "Actual hiring"
+      ],
+      "sourceUrl": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "time": "10:00 US Eastern",
+      "status": "Confirmed",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "tracker": "el-nino",
+      "frequency": "monthly",
+      "date": "2027-01-08",
+      "title": "FAO Food Price Index",
+      "referencePeriod": "December 2026",
+      "metrics": [
+        "Food basket"
+      ],
+      "sourceUrl": "https://www.fao.org/worldfoodsituation/foodpricesindex",
+      "time": null,
+      "status": "Confirmed",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "tracker": "ai",
+      "frequency": "monthly",
+      "date": "2027-01-08",
+      "title": "US employment situation",
+      "referencePeriod": "December 2026",
+      "metrics": [
+        "Employment",
+        "Real pay · earnings input"
+      ],
+      "sourceUrl": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "time": "08:30 US Eastern",
+      "status": "Confirmed",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "tracker": "ai",
+      "frequency": "monthly",
+      "date": "2027-01-13",
+      "title": "US consumer prices",
+      "referencePeriod": "December 2026",
+      "metrics": [
+        "Real pay"
+      ],
+      "sourceUrl": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "time": "08:30 US Eastern",
+      "status": "Confirmed",
+      "checkedAt": "2026-12-05"
     }
   ],
-  "lastReleaseReviewAt": "2026-11-22",
+  "lastReleaseReviewAt": "2026-12-05",
   "completedReleases": [
     {
       "date": "2026-09-11",
@@ -579,6 +625,109 @@
         "retail: 2026-10 = 144.6"
       ],
       "revisionsIncluded": []
+    },
+    {
+      "tracker": "el-nino",
+      "frequency": "monthly",
+      "date": null,
+      "title": "NOAA Relative Oceanic Niño Index",
+      "metrics": [
+        "El Niño"
+      ],
+      "sourceUrl": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/",
+      "referencePeriod": "September–November 2026",
+      "time": null,
+      "status": "By the 5th",
+      "checkedAt": "2026-12-05",
+      "month": "2026-12",
+      "note": "September–November observation available by 5 December; exact publication day not confirmed.",
+      "importedAt": "2026-12-05",
+      "actualsAdded": [
+        "enso: 2026-10 = 2.2°C"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "title": "US job openings and labour turnover",
+      "referencePeriod": "October 2026",
+      "metrics": [
+        "Actual hiring"
+      ],
+      "sourceUrl": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "time": "10:00 US Eastern",
+      "status": "Confirmed",
+      "tracker": "ai",
+      "frequency": "monthly",
+      "checkedAt": "2026-12-05",
+      "importedAt": "2026-12-05",
+      "actualsAdded": [
+        "hiring: 2026-10-01"
+      ],
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "tracker": "el-nino",
+      "frequency": "monthly",
+      "date": "2026-12-02",
+      "title": "World Bank commodity prices",
+      "metrics": [
+        "Rice",
+        "Maize",
+        "Sugar",
+        "Palm oil",
+        "Coffee"
+      ],
+      "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets",
+      "referencePeriod": "November 2026",
+      "time": null,
+      "status": "Confirmed",
+      "checkedAt": "2026-12-05",
+      "month": "2026-12",
+      "note": "Next update confirmed by the World Bank.",
+      "importedAt": "2026-12-05",
+      "actualsAdded": [
+        "rice, maize, sugar, palm, coffee: 2026-11"
+      ],
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "tracker": "el-nino",
+      "frequency": "monthly",
+      "date": "2026-12-04",
+      "title": "FAO Food Price Index",
+      "metrics": [
+        "Food basket"
+      ],
+      "sourceUrl": "https://www.fao.org/statistics/data-releases",
+      "referencePeriod": "November 2026",
+      "time": null,
+      "status": "Confirmed",
+      "checkedAt": "2026-12-05",
+      "importedAt": "2026-12-05",
+      "actualsAdded": [
+        "food: 2026-11 = 132.0"
+      ],
+      "publishedAt": "2026-12-04"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "US employment situation",
+      "referencePeriod": "November 2026",
+      "metrics": [
+        "Employment",
+        "Real pay · earnings input"
+      ],
+      "sourceUrl": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "time": "08:30 US Eastern",
+      "status": "Confirmed",
+      "tracker": "ai",
+      "frequency": "monthly",
+      "checkedAt": "2026-12-05",
+      "importedAt": "2026-12-05",
+      "actualsAdded": [
+        "employment: 2026-11-01"
+      ],
+      "publishedAt": "2026-12-04"
     }
   ],
   "scope": "Monthly and quarterly releases affecting displayed AI and El Niño metrics. Daily electricity updates and the retired harvest panel are excluded."

@@ -282,5 +282,23 @@
     "note": "ONS D7BU: October 2026 food and non-alcoholic beverages index.",
     "name": "ONS D7BU",
     "downloadUrl": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bu/mm23/data"
+  },
+  {
+    "name": "World Bank December 2026 Pink Sheet",
+    "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+    "retrievedOn": "2026-12-05",
+    "note": "Published September\u2013November table values transcribed; October maize and palm revised."
+  },
+  {
+    "name": "FAO Food Price Index",
+    "url": "https://www.fao.org/worldfoodsituation/foodpricesindex",
+    "retrievedOn": "2026-12-05",
+    "note": "November 132.0; October 133.7 inferred from published 1.7-point decline in rounded headline values."
+  },
+  {
+    "name": "NOAA RONI",
+    "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/",
+    "retrievedOn": "2026-12-05",
+    "note": "September\u2013November season 2.2\u00b0C, dated to October."
   }
 ]

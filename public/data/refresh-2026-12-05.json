@@ -1,0 +1,81 @@
+{
+  "checkedAt": "2026-12-05",
+  "newActuals": {
+    "food": [
+      {
+        "date": "2026-10",
+        "value": 133.7
+      },
+      {
+        "date": "2026-11",
+        "value": 132.0
+      }
+    ],
+    "rice": [
+      {
+        "date": "2026-11",
+        "value": 512.0
+      }
+    ],
+    "maize": [
+      {
+        "date": "2026-10",
+        "value": 220.3
+      },
+      {
+        "date": "2026-11",
+        "value": 211.8
+      }
+    ],
+    "sugar": [
+      {
+        "date": "2026-11",
+        "value": 0.39
+      }
+    ],
+    "palm": [
+      {
+        "date": "2026-10",
+        "value": 1125.0
+      },
+      {
+        "date": "2026-11",
+        "value": 1086.0
+      }
+    ],
+    "coffee": [
+      {
+        "date": "2026-11",
+        "value": 3.32
+      }
+    ],
+    "enso": [
+      {
+        "date": "2026-10",
+        "value": 2.2
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "World Bank December 2026 Pink Sheet",
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+      "retrievedOn": "2026-12-05",
+      "note": "Published September–November table values transcribed; October maize and palm revised."
+    },
+    {
+      "name": "FAO Food Price Index",
+      "url": "https://www.fao.org/worldfoodsituation/foodpricesindex",
+      "retrievedOn": "2026-12-05",
+      "note": "November 132.0; October 133.7 inferred from published 1.7-point decline in rounded headline values."
+    },
+    {
+      "name": "NOAA RONI",
+      "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/",
+      "retrievedOn": "2026-12-05",
+      "note": "September–November season 2.2°C, dated to October."
+    }
+  ],
+  "frozenFileSha256": "cd638ec629827e0c533ea5e2cdcd9bbfb330f4362e256f0b76dc620be45d45fe",
+  "policy": "Published table values transcribed; full source downloads unavailable; frozen scenarios unchanged."
+}

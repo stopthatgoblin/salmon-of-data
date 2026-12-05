@@ -1,37 +1,8 @@
 {
-  "checkedAt": "2026-11-22",
+  "checkedAt": "2026-12-05",
   "year": 2026,
-  "lastReleaseReviewAt": "2026-11-22",
+  "lastReleaseReviewAt": "2026-12-05",
   "entries": [
-    {
-      "date": "2026-12-01",
-      "title": "US job openings and labour turnover",
-      "referencePeriod": "October 2026",
-      "metrics": [
-        "Actual hiring"
-      ],
-      "sourceUrl": "https://www.bls.gov/schedule/news_release/jolts.htm",
-      "time": "10:00 US Eastern",
-      "status": "Confirmed",
-      "tracker": "ai",
-      "frequency": "monthly",
-      "checkedAt": "2026-11-22"
-    },
-    {
-      "date": "2026-12-04",
-      "title": "US employment situation",
-      "referencePeriod": "November 2026",
-      "metrics": [
-        "Employment",
-        "Real pay · earnings input"
-      ],
-      "sourceUrl": "https://www.bls.gov/schedule/news_release/empsit.htm",
-      "time": "08:30 US Eastern",
-      "status": "Confirmed",
-      "tracker": "ai",
-      "frequency": "monthly",
-      "checkedAt": "2026-11-22"
-    },
     {
       "date": "2026-12-10",
       "title": "US consumer prices",
@@ -59,6 +30,49 @@
       "date": "2026-12-15",
       "status": "Confirmed",
       "checkedAt": "2026-11-22"
+    },
+    {
+      "tracker": "ai",
+      "frequency": "monthly",
+      "date": "2027-01-05",
+      "title": "US job openings and labour turnover",
+      "referencePeriod": "November 2026",
+      "metrics": [
+        "Actual hiring"
+      ],
+      "sourceUrl": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "time": "10:00 US Eastern",
+      "status": "Confirmed",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "tracker": "ai",
+      "frequency": "monthly",
+      "date": "2027-01-08",
+      "title": "US employment situation",
+      "referencePeriod": "December 2026",
+      "metrics": [
+        "Employment",
+        "Real pay · earnings input"
+      ],
+      "sourceUrl": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "time": "08:30 US Eastern",
+      "status": "Confirmed",
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "tracker": "ai",
+      "frequency": "monthly",
+      "date": "2027-01-13",
+      "title": "US consumer prices",
+      "referencePeriod": "December 2026",
+      "metrics": [
+        "Real pay"
+      ],
+      "sourceUrl": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "time": "08:30 US Eastern",
+      "status": "Confirmed",
+      "checkedAt": "2026-12-05"
     }
   ],
   "provisional": [],
@@ -243,6 +257,46 @@
         "real-pay: 2026-10-01"
       ],
       "revisionsIncluded": []
+    },
+    {
+      "date": "2026-12-01",
+      "title": "US job openings and labour turnover",
+      "referencePeriod": "October 2026",
+      "metrics": [
+        "Actual hiring"
+      ],
+      "sourceUrl": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "time": "10:00 US Eastern",
+      "status": "Confirmed",
+      "tracker": "ai",
+      "frequency": "monthly",
+      "checkedAt": "2026-12-05",
+      "importedAt": "2026-12-05",
+      "actualsAdded": [
+        "hiring: 2026-10-01"
+      ],
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "US employment situation",
+      "referencePeriod": "November 2026",
+      "metrics": [
+        "Employment",
+        "Real pay · earnings input"
+      ],
+      "sourceUrl": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "time": "08:30 US Eastern",
+      "status": "Confirmed",
+      "tracker": "ai",
+      "frequency": "monthly",
+      "checkedAt": "2026-12-05",
+      "importedAt": "2026-12-05",
+      "actualsAdded": [
+        "employment: 2026-11-01"
+      ],
+      "publishedAt": "2026-12-04"
     }
-  ]
+  ],
+  "through": "2027-01-31"
 }
