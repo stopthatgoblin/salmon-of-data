@@ -116,7 +116,7 @@ function PipelineMap({ selected, select }: { selected: Flow | null; select: (flo
     </g>
     <text className="gas-map-country" x="810" y="99">SCOTLAND</text>
     <text className="gas-map-country gas-map-roi" x="450" y="530" textAnchor="middle"><tspan x="450">REPUBLIC</tspan><tspan x="450" dy="20">OF IRELAND</tspan></text>
-    <text className="gas-map-country gas-map-ni" x="505" y="235" textAnchor="middle"><tspan x="505">NORTHERN</tspan><tspan x="505" dy="18">IRELAND</tspan></text>
+    <text className="gas-map-country gas-map-ni" x="465" y="260" textAnchor="middle"><tspan x="465">NORTHERN</tspan><tspan x="465" dy="18">IRELAND</tspan></text>
     <text className="gas-map-sea" x="688" y="592" textAnchor="middle" transform="rotate(-9 688 592)">Irish Sea</text>
     <text className="gas-map-sea" x="165" y="590" transform="rotate(-80 165 590)">Atlantic Ocean</text>
     <g {...groupProps('scotland')}>
@@ -130,11 +130,11 @@ function PipelineMap({ selected, select }: { selected: Flow | null; select: (flo
       <path className="gas-pipe gas-snip" d={`M${at(-4.06,54.88)} L${at(-4.63,54.87)} L${at(-5.05,54.86)} L${at(-5.78,54.85)}`} markerEnd="url(#gas-arrow-blue)" />
       <path className="gas-pipe-hit" d={`M${at(-4.06,54.88)} L${at(-5.78,54.85)}`} />
       <text x="700" y="193" className="gas-pipe-label">SNIP</text>
-      <g {...buttonProps('ni', `SNIP pipeline to Northern Ireland; ${f(flows.niAllocated)} GWh allocated to NI`)} className="gas-map-callout gas-ni-callout"><rect x="560" y="215" width="151" height="39" /><text x="570" y="241" className="gas-route-value">{f(flows.niAllocated)}<tspan> GWh to NI*</tspan></text></g>
+      <g {...buttonProps('ni', `SNIP pipeline to Northern Ireland; ${f(flows.niAllocated)} GWh allocated to NI`)} className="gas-map-callout gas-ni-callout" transform="translate(515 215)"><rect width="193" height="61" /><text x="14" y="19" className="gas-map-callout-label">TO NORTHERN IRELAND</text><text x="14" y="50" className="gas-map-callout-value">{f(flows.niAllocated)}<tspan className="gas-map-unit"> GWh*</tspan></text></g>
     </g>
     <g {...groupProps('roi')}>
       {roiRoutes.map(({ id, route }) => <g key={id}>{id === 'IC2' && <path className="gas-pipe-casing" d={route} />}<path className="gas-pipe gas-ic" data-pipeline={id} d={route} markerEnd="url(#gas-arrow-blue)" /><path className="gas-pipe-hit" d={route} /></g>)}
-      <g {...buttonProps('roi', `IC1 and IC2 pipelines to Dublin and Meath; ${f(flows.roiAllocated)} GWh allocated to the Republic of Ireland`)} className="gas-map-callout gas-roi-callout" transform="translate(620 440)"><rect width="199" height="91" /><text x="14" y="23" className="gas-map-callout-label">TO THE REPUBLIC*</text><text x="14" y="55" className="gas-map-callout-value">{f(flows.roiAllocated)}<tspan className="gas-map-unit"> GWh</tspan></text><text x="14" y="78" className="gas-map-callout-note">IC1 + IC2 · combined allocation</text></g>
+      <g {...buttonProps('roi', `IC1 and IC2 pipelines to Dublin and Meath; ${f(flows.roiAllocated)} GWh allocated to the Republic of Ireland`)} className="gas-map-callout gas-roi-callout" transform="translate(620 440)"><rect width="212" height="91" /><text x="14" y="23" className="gas-map-callout-label">TO REPUBLIC OF IRELAND</text><text x="14" y="55" className="gas-map-callout-value">{f(flows.roiAllocated)}<tspan className="gas-map-unit"> GWh*</tspan></text><text x="14" y="78" className="gas-map-callout-note">IC1 + IC2 · combined allocation</text></g>
     </g>
     <g className="gas-iom-spur" role="group" aria-label="Isle of Man spur from IC2 to Glen Mooar. Route shown only; no measured flow is assigned.">
       <title>Isle of Man spur from IC2 to Glen Mooar. No measured flow is assigned.</title>
@@ -150,10 +150,10 @@ function PipelineMap({ selected, select }: { selected: Flow | null; select: (flo
       <path className="gas-pipe gas-pipe-north-south" d={northSouthPath} markerEnd={flows.southNorth === 0 ? undefined : 'url(#gas-arrow-north-south)'} />
       <path className="gas-pipe-hit" d={northSouthPath} />
       <g {...buttonProps('northSouth', `North-South pipeline: ${f(Math.abs(flows.southNorth))} GWh, ${flows.southNorth === 0 ? 'no reported flow' : flows.southNorth > 0 ? 'towards Northern Ireland' : 'towards the Republic of Ireland'}`)} className="gas-map-callout gas-north-south-callout">
-        <rect x="388" y="301" width="131" height="67" />
-        <text x="402" y="320" className="gas-map-callout-label">North-South</text>
-        <text x="402" y="345" className="gas-route-value">{f(Math.abs(flows.southNorth))}<tspan> GWh</tspan></text>
-        <text x="402" y="359" className="gas-map-callout-note">{flows.southNorth === 0 ? 'No reported flow' : flows.southNorth > 0 ? 'ROI → NI' : 'NI → ROI'}</text>
+        <rect x="388" y="301" width="131" height="83" />
+        <text x="402" y="321" className="gas-map-callout-label">NORTH-SOUTH</text>
+        <text x="402" y="356" className="gas-map-callout-value">{f(Math.abs(flows.southNorth))}<tspan className="gas-map-unit"> GWh</tspan></text>
+        <text x="402" y="374" className="gas-map-callout-note">{flows.southNorth === 0 ? 'No reported flow' : flows.southNorth > 0 ? 'ROI → NI' : 'NI → ROI'}</text>
       </g>
       <path className="gas-map-leader" d="M519 333 H545" />
     </g>

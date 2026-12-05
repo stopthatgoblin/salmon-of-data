@@ -60,7 +60,9 @@
     "wrangler": "4.156.0"
   },
   "overrides": {
-    "fflate": "0.7.5"
+    "fflate": "0.7.5",
+    "terser": "5.51.4",
+    "ws": "8.23.1"
   },
   "type": "module"
 }

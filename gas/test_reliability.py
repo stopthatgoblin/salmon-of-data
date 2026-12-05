@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
-from gas.cloud import LocalStore, MANIFEST, STATUS, collection_days, fingerprint, publish
+from gas.cloud import LocalStore, MANIFEST, STATUS, collect_and_publish, collection_days, fingerprint, publish
 from gas.collect import Collection, intervals, validate
 from gas.sources import MeterDataPending, Sources, iso
 from electricity.research.ni_gas.estimate import gas_window
@@ -95,6 +95,39 @@ class Reliability(unittest.TestCase):
         self.assertTrue(result['targetComplete'])
         self.assertEqual({row['gasDay'] for row in result['pendingDays']},set(old))
         self.assertTrue(result['pending'])
+
+    def test_backlog_cursor_cannot_restore_stale_publication_status(self):
+        old_time=datetime(2026,11,25,19,tzinfo=timezone.utc)
+        now=datetime(2026,12,5,10,tzinfo=timezone.utc)
+        target=date(2026,12,3)
+        publish(self.store,[snapshot(date(2026,11,24))],target=date(2026,11,24),now=old_time)
+        prior=self.store.get_json(STATUS)
+        prior['pendingDays']=[dict(gasDay='2026-11-18',source='SEMO meter data')]
+        self.store.put_json(STATUS,prior)
+        original_get=self.store.get_json
+        status_written=False
+        original_put=self.store.put_json
+        def delayed_get(key):
+            # KV may still return the previous value just after a write.
+            return deepcopy(prior) if key==STATUS and status_written else original_get(key)
+        def write(key,value):
+            nonlocal status_written
+            if key==STATUS:status_written=True
+            original_put(key,value)
+        with patch('gas.cloud.Collection') as collection, patch.object(self.store,'get_json',side_effect=delayed_get), patch.object(self.store,'put_json',side_effect=write) as put:
+            collection.return_value.assemble.side_effect=snapshot
+            manifest=collect_and_publish(self.store,target,Path(self.temp.name)/'sources',revision_days=1,now=now)
+        status=original_get(STATUS)
+        self.assertEqual(status['lastDataChange'],iso(now))
+        self.assertEqual(status['lastDateAdvance'],iso(now))
+        self.assertEqual(status['targetGasDay'],target.isoformat())
+        self.assertEqual(status['backlogCursor'],'2026-11-18')
+        self.assertEqual(sum(call.args[0]==STATUS for call in put.call_args_list),1)
+        self.assertEqual(manifest['lastDataChange'],status['lastDataChange'])
+        unchanged=publish(self.store,[snapshot(target)],target=target,now=now+timedelta(hours=3))
+        self.assertEqual(unchanged['changedDays'],[])
+        self.assertEqual(unchanged['lastDataChange'],iso(now))
+        self.assertEqual(original_get(STATUS)['backlogCursor'],'2026-11-18')
 
     def test_partial_schema_never_turns_missing_power_into_a_zero_or_share(self):
         data=snapshot(missing=['ni'])
