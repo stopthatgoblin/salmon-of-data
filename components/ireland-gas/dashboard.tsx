@@ -116,9 +116,9 @@ function PipelineMap({ selected, select }: { selected: Flow | null; select: (flo
     </g>
     <text className="gas-map-country" x="810" y="99">SCOTLAND</text>
     <text className="gas-map-country gas-map-roi" x="450" y="530" textAnchor="middle"><tspan x="450">REPUBLIC</tspan><tspan x="450" dy="20">OF IRELAND</tspan></text>
-    <text className="gas-map-country gas-map-ni" x="465" y="260" textAnchor="middle"><tspan x="465">NORTHERN</tspan><tspan x="465" dy="18">IRELAND</tspan></text>
+    <text className="gas-map-country gas-map-ni" x="480" y="270" textAnchor="middle"><tspan x="480">NORTHERN</tspan><tspan x="480" dy="18">IRELAND</tspan></text>
     <text className="gas-map-sea" x="688" y="592" textAnchor="middle" transform="rotate(-9 688 592)">Irish Sea</text>
-    <text className="gas-map-sea" x="165" y="590" transform="rotate(-80 165 590)">Atlantic Ocean</text>
+    <text className="gas-map-sea" x="180" y="500" textAnchor="middle" transform="rotate(-9 180 500)">Atlantic Ocean</text>
     <g {...groupProps('scotland')}>
       <path className="gas-pipe gas-pipe-scotland" d={`M${scotlandStart} L${at(-3.70,55.19)} L${at(-3.84,55.04)} L${at(-4.06,54.88)} L${at(-4.12,54.79)}`} />
       <path className="gas-pipe gas-pipe-scotland" d={`M${scotlandStart} L${at(-3.43,55.26)} L${at(-3.59,55.18)} L${at(-3.72,55.04)} L${at(-3.93,54.88)} L${at(-4.12,54.79)}`} />
@@ -130,13 +130,15 @@ function PipelineMap({ selected, select }: { selected: Flow | null; select: (flo
       <path className="gas-pipe gas-snip" d={`M${at(-4.06,54.88)} L${at(-4.63,54.87)} L${at(-5.05,54.86)} L${at(-5.78,54.85)}`} markerEnd="url(#gas-arrow-blue)" />
       <path className="gas-pipe-hit" d={`M${at(-4.06,54.88)} L${at(-5.78,54.85)}`} />
       <text x="700" y="193" className="gas-pipe-label">SNIP</text>
-      <g {...buttonProps('ni', `SNIP pipeline to Northern Ireland; ${f(flows.niAllocated)} GWh allocated to NI`)} className="gas-map-callout gas-ni-callout" transform="translate(515 215)"><rect width="193" height="61" /><text x="14" y="19" className="gas-map-callout-label">TO NORTHERN IRELAND</text><text x="14" y="50" className="gas-map-callout-value">{f(flows.niAllocated)}<tspan className="gas-map-unit"> GWh*</tspan></text></g>
+      <path className="gas-map-leader" d={`M540 163 V207 L${at(-5.78,54.85)}`} />
+      <g {...buttonProps('ni', `SNIP pipeline to Northern Ireland; ${f(flows.niAllocated)} GWh allocated to NI`)} className="gas-map-callout gas-ni-callout" transform="translate(347 80)"><rect width="193" height="83" /><text x="14" y="23" className="gas-map-callout-label">TO NORTHERN IRELAND</text><text x="14" y="56" className="gas-map-callout-value">{f(flows.niAllocated)}<tspan className="gas-map-unit"> GWh*</tspan></text><text x="14" y="73" className="gas-map-callout-note">Commercial allocation</text></g>
     </g>
     <g {...groupProps('roi')}>
       {roiRoutes.map(({ id, route }) => <g key={id}>{id === 'IC2' && <path className="gas-pipe-casing" d={route} />}<path className="gas-pipe gas-ic" data-pipeline={id} d={route} markerEnd="url(#gas-arrow-blue)" /><path className="gas-pipe-hit" d={route} /></g>)}
+      <path className="gas-map-leader" d={`M620 465 L608 430 L${at(-6.22,53.64)}`} />
       <g {...buttonProps('roi', `IC1 and IC2 pipelines to Dublin and Meath; ${f(flows.roiAllocated)} GWh allocated to the Republic of Ireland`)} className="gas-map-callout gas-roi-callout" transform="translate(620 440)"><rect width="212" height="91" /><text x="14" y="23" className="gas-map-callout-label">TO REPUBLIC OF IRELAND</text><text x="14" y="55" className="gas-map-callout-value">{f(flows.roiAllocated)}<tspan className="gas-map-unit"> GWh*</tspan></text><text x="14" y="78" className="gas-map-callout-note">IC1 + IC2 · combined allocation</text></g>
     </g>
-    <g className="gas-iom-spur" role="group" aria-label="Isle of Man spur from IC2 to Glen Mooar. Route shown only; no measured flow is assigned.">
+    <g className={`gas-iom-spur ${selected && selected !== 'roi' ? 'gas-map-muted' : ''}`} role="group" aria-label="Isle of Man spur from IC2 to Glen Mooar. Route shown only; no measured flow is assigned.">
       <title>Isle of Man spur from IC2 to Glen Mooar. No measured flow is assigned.</title>
       <path className="gas-pipe gas-pipe-iom" d={isleOfManSpur} />
       <circle className="gas-iom-junction" cx={point(-4.86,54.30)[0]} cy={point(-4.86,54.30)[1]} r="3.5" />
@@ -231,12 +233,12 @@ function DataCredits() {
   </section>;
 }
 
-export default function IrelandGasDashboard({ snapshot, controls }: { snapshot: GasSnapshot; controls: ReactNode }) {
+export default function IrelandGasDashboard({ snapshot, controls, updateStatus }: { snapshot: GasSnapshot; controls: ReactNode; updateStatus?: ReactNode }) {
   const value = useMemo(() => presentation(snapshot), [snapshot]);
-  return <GasContext.Provider value={value}><GasDashboardContents controls={controls} /></GasContext.Provider>;
+  return <GasContext.Provider value={value}><GasDashboardContents controls={controls} updateStatus={updateStatus} /></GasContext.Provider>;
 }
 
-function GasDashboardContents({ controls }: { controls?: ReactNode }) {
+function GasDashboardContents({ controls, updateStatus }: { controls?: ReactNode; updateStatus?: ReactNode }) {
   const { snapshot, flows, total, power, corribUseShare, supplyUseGap, gasStart, gasEnd, gasHours, gasDate, gasDateCompact, clock, gasTimeZone, meteredHours, estimatedHours, niUnitCount } = useGas();
   const pageRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -279,7 +281,7 @@ function GasDashboardContents({ controls }: { controls?: ReactNode }) {
     </div>
     <section role="tabpanel" aria-labelledby="gas-tab-overview" id="gas-overview" hidden={view !== 'overview'}>
       {controls}
-      <div className="gas-main-grid"><section className="gas-map-section" aria-label="Gas pipeline network"><div className="gas-section-heading gas-map-heading"><span>Select a pipeline to explore <ArrowUpRight size={12} /></span></div><PipelineMap selected={selected} select={setSelected} /><div className={`gas-flow-note ${selected ? 'is-selected' : ''}`} aria-live="polite"><Info size={15} /><p>{selected ? flowNotes[selected] : '*NI and ROI branch values are commercial allocations. IC1 and IC2 have no separate measured flow figures here. The Isle of Man spur branches from IC2; no flow is assigned. The North-South link is drawn apart for clarity.'}</p>{selected && <button onClick={() => setSelected(null)} aria-label="Clear selected pipeline"><X size={14} /></button>}</div></section>
+      <div className="gas-main-grid"><section className="gas-map-section" aria-label="Gas pipeline network"><div className="gas-section-heading gas-map-heading"><span>Select a pipeline to explore <ArrowUpRight size={12} /></span></div><PipelineMap selected={selected} select={setSelected} /><div className={`gas-flow-note ${selected ? 'is-selected' : ''}`} aria-live="polite"><Info size={15} /><p>{selected ? flowNotes[selected] : '*NI and ROI branch values are commercial allocations. IC1 and IC2 have no separate measured flow figures here. The Isle of Man spur branches from IC2; no flow is assigned. The North-South link is drawn apart for clarity.'}</p>{selected && <button onClick={() => setSelected(null)} aria-label="Clear selected pipeline"><X size={14} /></button>}</div>{updateStatus}</section>
       <aside className="gas-usage-section" aria-labelledby="gas-usage-title"><div className="gas-section-heading gas-usage-heading"><h2 id="gas-usage-title">How the gas was used</h2><span>{gasHours}-hour totals</span></div><RegionCard region="ni" open={setDetail} /><RegionCard region="roi" open={setDetail} /><p className="gas-usage-footnote"><span className="gas-colour-dot gas-power-dot" /> Gas for electricity <span className="gas-colour-dot" /> Other gas use<br />{coverageText(snapshot)}</p></aside></div>
       <HourlyChart />
       <div className="gas-bottom-note"><p>*All-island usage combines reported ROI consumption with NI’s entry allocation. NI other use includes balancing differences. The {f(supplyUseGap)} GWh gap between supply and usage is not a measured Isle of Man flow.</p><button className="gas-text-button" onClick={() => { setView('sources'); window.scrollTo({ top: 190, behavior: 'smooth' }); }}>Read the methodology <ArrowUpRight size={14} /></button></div>
