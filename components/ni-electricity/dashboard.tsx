@@ -8,6 +8,7 @@ import '../electricity/navigation.css';
 import '../electricity/theme.css';
 import '../electricity/replay.css';
 import '../electricity/asset-status.css';
+import '../electricity/trend-sections.css';
 import { mountTheme } from '../electricity/theme.js';
 import { readInitialDataset } from './live.js';
 
