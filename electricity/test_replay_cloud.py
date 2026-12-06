@@ -215,6 +215,23 @@ class ReplayCloudTests(unittest.TestCase):
                 replay_cloud.main()
             self.assertEqual(kv.get('public/replay/ni/manifest'), before)
 
+    def test_daily_budget_reserves_before_staging_and_defers_without_losing_data(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base=Path(directory);source=base/'source';kv=TrackedKV(base/'kv')
+            prepare(source,'ni',{'2026-11-01':[row('2026-11-01T00:00:00+00:00')]})
+            now=datetime(2026,11,9,tzinfo=replay.UTC)
+            result=replay_cloud.publish(kv,source,now=now,daily_budget=True)
+            self.assertEqual(result['writes'],3)
+            self.assertEqual(kv.puts[0],replay_cloud.BUDGET_KEY)
+            previous=kv.get('public/replay/ni/manifest')
+            kv.put(replay_cloud.BUDGET_KEY,replay.encode(dict(utcDate='2026-11-09',usedWrites=24)))
+            prepare(source,'ni',{'2026-11-02':[row('2026-11-02T00:00:00+00:00')]})
+            before=kv.writes
+            self.assertTrue(replay_cloud.publish(kv,source,now=now,daily_budget=True)['deferred'])
+            self.assertEqual(kv.writes,before)
+            self.assertEqual(kv.get('public/replay/ni/manifest'),previous)
+            self.assertEqual(replay_cloud.publish(kv,source,now=now+timedelta(days=1),daily_budget=True)['writes'],3)
+
     def test_cloud_client_rejects_private_keys_without_network_or_credentials(self):
         client = object.__new__(replay_cloud.ReplayKV)
         with self.assertRaisesRegex(ValueError, 'allowlisted public replay'):

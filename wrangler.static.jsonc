@@ -5,7 +5,7 @@
   "compatibility_date": "2026-09-11",
   "assets": {
     "binding": "ASSETS",
-    "run_worker_first": ["/api/electricity/*", "/api/gas/*"],
+    "run_worker_first": ["/api/electricity/*", "/api/gas/*", "/api/air-quality/*"],
     "directory": "./dist/client",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"

@@ -115,7 +115,7 @@ function MetricView({ m }: { m: Metric }) {
               <ReferenceArea
                 x1={Date.parse(anchor.date)}
                 x2={Date.parse(snapshot.horizon)}
-                fill="#edf1f3"
+                fill="var(--chart-projection)"
                 fillOpacity={0.6}
               />
               <ReferenceLine
@@ -155,7 +155,7 @@ function MetricView({ m }: { m: Metric }) {
               <Line
                 name="Observed"
                 dataKey="observed"
-                stroke="#162f43"
+                stroke="var(--foreground)"
                 strokeWidth={2.6}
                 dot={false}
                 activeDot={{ r: 4 }}

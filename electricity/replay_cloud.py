@@ -33,6 +33,8 @@ VERSION = re.compile(r'[a-f0-9]{24}\Z')
 DAY = re.compile(r'\d{4}-\d{2}-\d{2}\Z')
 DAY_LIMIT = 1024 * 1024
 NORMAL_WRITE_LIMIT = 16
+DAILY_WRITE_LIMIT = 24
+BUDGET_KEY = 'private/replay/write-budget'
 SEED_WRITE_LIMIT = 160
 
 
@@ -131,7 +133,7 @@ def merge_day(previous, current):
         return public_day(json.loads((output / region / (day + '.json')).read_text()), region, day)
 
 
-def publish(kv, output_root, *, max_writes=NORMAL_WRITE_LIMIT, now=None):
+def publish(kv, output_root, *, max_writes=NORMAL_WRITE_LIMIT, now=None, daily_budget=False):
     """Stage immutable public days, then advance complete per-region manifests.
 
     Older remote days absent from a bounded local run remain in the manifest.
@@ -196,6 +198,22 @@ def publish(kv, output_root, *, max_writes=NORMAL_WRITE_LIMIT, now=None):
     writes = sum(len(plan['artifacts']) + int(plan['changed']) for plan in plans)
     if writes > max_writes:
         raise ValueError(f'Replay publication needs {writes} writes, exceeding the {max_writes} write budget; use the explicit bounded --seed for initial upload')
+    if daily_budget and writes:
+        # Reserve the entire mutation plan before staging. Concurrent automatic
+        # jobs are serialized by the workflow's per-namespace concurrency group.
+        # Failed staging still consumes this conservative reservation, preventing
+        # repeated catch-ups from escaping the account's daily write allowance.
+        writes += 1
+        if writes > max_writes:
+            raise ValueError('Replay publication plus reservation exceeds the per-run write budget')
+        today = generated[:10]
+        budget = kv.get_json(BUDGET_KEY) or {}
+        used = budget.get('usedWrites', 0) if budget.get('utcDate') == today else 0
+        if not isinstance(used, int) or not 0 <= used <= DAILY_WRITE_LIMIT:
+            raise ValueError('Invalid replay write reservation; accepted manifests retained')
+        if used + writes > DAILY_WRITE_LIMIT:
+            return dict(writes=0, deferred=True, reason='daily replay write budget', regions=[])
+        kv.put(BUDGET_KEY, replay.encode(dict(utcDate=today, usedWrites=used+writes)))
     # Nothing may become visible through a manifest until all day bytes have
     # succeeded. A failed staging write leaves the previous manifests intact.
     for plan in plans:
@@ -215,7 +233,7 @@ class ReplayKV(cloud.KV):
         self.max_writes = max_writes
 
     def request(self, method, key, value=None):
-        if method not in ['GET', 'PUT'] or not PUBLIC_KEY.fullmatch(key):
+        if method not in ['GET', 'PUT'] or not (PUBLIC_KEY.fullmatch(key) or key == BUDGET_KEY):
             raise ValueError('Replay client permits only allowlisted public replay reads/writes')
         if method == 'PUT':
             self.writes += 1
@@ -264,7 +282,7 @@ def main():
             audit = replay.collect(options)
             if audit['failures']:
                 raise RuntimeError('Recent replay source collection failed; published manifests retained')
-            result = publish(kv, source, max_writes=limit)
+            result = publish(kv, source, max_writes=limit, daily_budget=True)
     print(json.dumps(result), flush=True)
 
 

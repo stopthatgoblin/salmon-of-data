@@ -33,12 +33,12 @@ export default function NIElectionsChart({ data, series, colors, metric }: Props
                 <div
                     className="bg-[var(--paper)] p-3 rounded-sm text-xs z-50 border"
                     style={{
-                        borderColor: '#e5e7eb', // stone-200 approx
+                        borderColor: 'var(--border)', // stone-200 approx
                         boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)' // shadow-md
                     }}
                 >
                     <p className="font-bold mb-1">{dataPoint.Election} ({dataPoint.Year})</p>
-                    <p className="mb-2" style={{ color: '#6b7280' }}>{dataPoint.Type}</p>
+                    <p className="mb-2" style={{ color: 'var(--muted-foreground)' }}>{dataPoint.Type}</p>
                     {payload.map((entry: any) => (
                         <div key={entry.name} className="flex items-center gap-2 mb-1">
                             <div className="w-2 h-2 rounded-full" style={{ backgroundColor: entry.color }}></div>
@@ -60,7 +60,7 @@ export default function NIElectionsChart({ data, series, colors, metric }: Props
         <div
             className="ni-chart"
             style={{
-                borderColor: '#f5f5f4',
+                borderColor: 'var(--border)',
                 boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)'
             }}
         >

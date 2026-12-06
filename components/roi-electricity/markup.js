@@ -1,5 +1,4 @@
 import { trendsMarkup } from './trends-markup.js';
-import { themeToggleMarkup } from '../electricity/theme.js';
 import { replayMarkup } from '../electricity/replay.js';
 import { celticMarkup } from '../electricity/asset-status.js';
 import layout from '../../electricity/roi/layout.json' with {type:'json'};
@@ -12,8 +11,8 @@ export const dashboardMarkup = /* html */ `
       <button id="tab-trends" role="tab" aria-selected="false" aria-controls="trends" tabindex="-1">Trends</button>
       <button id="tab-definitions" role="tab" aria-selected="false" aria-controls="definitions" tabindex="-1">Definitions & sources</button>
     </div>
-    <nav class="dashboard-links" aria-label="Other energy dashboards"><a class="dashboard-switch" href="/dashboards/ni-electricity/">Switch to NI <span aria-hidden="true">↗</span></a><a class="dashboard-switch" href="/dashboards/ireland-gas/">All-Ireland gas <span aria-hidden="true">↗</span></a></nav>
-    ${themeToggleMarkup}
+    <nav class="dashboard-links" aria-label="Other dashboards"><a class="dashboard-switch" href="/dashboards/ni-electricity/">Switch to NI <span aria-hidden="true">↗</span></a><a class="dashboard-switch" href="/dashboards/ireland-gas/">All-Ireland gas <span aria-hidden="true">↗</span></a><a class="dashboard-switch" href="/dashboards/air-quality/">Air quality <span aria-hidden="true">↗</span></a></nav>
+
     <div class="snapshot-stamp"><span class="snapshot-label"><i></i> Checking for updates</span><time data-snapshot-time></time></div>
   </div>
   <p class="preview-note" hidden></p>
