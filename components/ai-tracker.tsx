@@ -32,7 +32,11 @@ const snapshot = {
 import sources from '@/data/ai/source-manifest.json';
 
 type Metric = (typeof snapshot.metrics)[number];
-const colours = ['#267267', '#b07819', '#bf483b'];
+const colours = [
+  'var(--scenario-low)',
+  'var(--scenario-medium)',
+  'var(--scenario-high)',
+];
 const monthNames = [
   'Jan',
   'Feb',

@@ -65,9 +65,9 @@ const metrics = (snapshot.metrics as Metric[])
   .sort((a, b) => (a.id === 'enso' ? -1 : b.id === 'enso' ? 1 : 0));
 const colours = {
   actual: 'var(--foreground)',
-  high: '#b03931',
-  medium: '#bd8124',
-  low: '#287d7e',
+  high: 'var(--scenario-high)',
+  medium: 'var(--scenario-medium)',
+  low: 'var(--scenario-low)',
 };
 const scenarioNames = (m: Metric) => ({
   actual: 'Recorded data',
