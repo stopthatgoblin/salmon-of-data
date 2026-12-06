@@ -6,10 +6,25 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from gas.cloud import LocalStore, MANIFEST, STATUS, collect_and_publish, failure, publish, source_wait
+from gas.cloud import mark_attempt, LocalStore, MANIFEST, STATUS, collect_and_publish, failure, publish, source_wait
 from gas.collect import Collection, daily, demand_total, intervals, physical, validate
 from gas.sources import GasDataPending, MeterDataPending, Sources, iso
 from electricity.research.ni_gas.estimate import gas_window
+
+
+class GasAttemptBudget(unittest.TestCase):
+    def test_scheduled_attempt_reuses_recent_dispatch_record(self):
+        class Store:
+            writes=0
+            def put_json(self,key,value):self.writes+=1
+        store=Store();now=datetime(2026,12,6,20,1,tzinfo=timezone.utc)
+        status={'lastAttempt':'2026-12-06T20:00:00Z','targetGasDay':'2026-12-05'}
+        mark_attempt(store,status,date(2026,12,5),now,automatic=True)
+        self.assertEqual(store.writes,0)
+        mark_attempt(store,status,date(2026,12,5),now+timedelta(minutes=11),automatic=True)
+        self.assertEqual(store.writes,1)
+        mark_attempt(store,status,date(2026,12,5),now+timedelta(minutes=12),automatic=False)
+        self.assertEqual(store.writes,2)
 
 
 class GasRules(unittest.TestCase):

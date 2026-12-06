@@ -267,6 +267,19 @@ def collect_and_publish(store,target,cache,revision_days=7,offline=False,*,now=N
     return manifest
 
 
+def mark_attempt(store, status, target, now, automatic=False):
+    # The scheduler already records the dispatch attempt. Reuse that record
+    # instead of spending a second KV write when its Actions job starts.
+    attempt = status.get('lastAttempt')
+    recent = False
+    if attempt:
+        recent = 0 <= (now - datetime.fromisoformat(attempt.replace('Z', '+00:00'))).total_seconds() < 600
+    same_target = status.get('targetGasDay') == target.isoformat()
+    status.update(lastAttempt=iso(now), targetGasDay=target.isoformat())
+    if not (automatic and recent and same_target):
+        store.put_json(STATUS, status)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--gas-day', type=date.fromisoformat)
@@ -293,8 +306,7 @@ def main():
         publish(store, seeds, now=now)
     if args.seed_only:
         return
-    status.update(lastAttempt=iso(now), targetGasDay=target.isoformat())
-    store.put_json(STATUS, status)
+    mark_attempt(store,status,target,now,args.automatic)
     try:
         manifest = collect_and_publish(store, target, args.cache, args.revision_days, args.offline)
         if args.export:

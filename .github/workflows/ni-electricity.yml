@@ -36,6 +36,10 @@ on:
         description: Collect ROI overview and history too (initialization/testing)
         type: boolean
         default: false
+      seed_replay:
+        description: Explicit initial replay backfill (uses a larger write budget)
+        type: boolean
+        default: false
       automatic:
         description: Respect collection cadence and daily success guards (external timer)
         type: boolean
@@ -101,7 +105,7 @@ jobs:
         if: always() && !cancelled() && steps.rules.outcome == 'success' && env.ELECTRICITY_ROI_ENABLED == 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' && inputs.dataset != 'snapshot' || github.event_name == 'schedule' && github.event.schedule != '2,17,32,47 * * * *')
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          ELECTRICITY_REPLAY_SEED: ${{ github.event_name == 'push' }}
+          ELECTRICITY_REPLAY_SEED: ${{ github.event_name == 'workflow_dispatch' && inputs.seed_replay }}
         run: |
           if [ "$ELECTRICITY_REPLAY_SEED" = "true" ]; then
             python -m electricity.replay_cloud --seed

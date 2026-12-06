@@ -299,8 +299,8 @@ def publish(kv, name, work, data, pointer=None, now=None, prefix=""):
 def snapshot_recent(pointer, now=None):
     """Deduplicate delayed native schedules and the timer within each UTC slot."""
     now = now or datetime.now(UTC)
-    last = (pointer or {}).get('lastSuccess')
-    return bool(last and int(stamp(last).timestamp() // 900) >= int(now.timestamp() // 900))
+    attempts = [(pointer or {}).get(key) for key in ['lastSuccess', 'lastAttempt']]
+    return any(value and int(stamp(value).timestamp() // 900) >= int(now.timestamp() // 900) for value in attempts)
 
 
 def history_due(pointer, now=None):

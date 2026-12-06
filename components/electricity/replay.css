@@ -14,5 +14,5 @@
 :is(.ni-electricity,.roi-electricity) .replay-message{font:10px/1.7 Arial,sans-serif;margin:9px 0 0;color:var(--muted)}
 :is(.ni-electricity,.roi-electricity)[data-replay-mode=historical] .replay-mode{color:var(--salmon)}
 :is(.ni-electricity,.roi-electricity)[data-replay-mode=historical] [data-expected-peak]{visibility:hidden}
-:root[data-electricity-theme=dark] .replay-fields input{color-scheme:dark}
+:root[data-site-theme=dark] .replay-fields input{color-scheme:dark}
 @media(max-width:500px){:is(.ni-electricity,.roi-electricity) .replay-fields{gap:10px}:is(.ni-electricity,.roi-electricity) .replay-fields :is(input,select){min-width:0;width:100%}:is(.ni-electricity,.roi-electricity) .replay-fields label{flex:1;min-width:120px}:is(.ni-electricity,.roi-electricity) .replay-mode{font-size:9px}}

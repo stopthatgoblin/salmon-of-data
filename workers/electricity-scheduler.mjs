@@ -1,6 +1,7 @@
 // Private, timer-only Worker. The GitHub credential is an encrypted Worker
 // secret, never an asset, a URL parameter, a log message or an HTTP endpoint.
 import { gasCron, gasCatchupCron, collectGasOnSchedule, collectGasPreviewOnSchedule } from './gas-scheduler.mjs';
+import { collectAirQualityOnSchedule } from './air-quality-scheduler.mjs';
 import { readElectricityPointer } from './electricity-state.mjs';
 const workflowURL = 'https://api.github.com/repos/stopthatgoblin/salmon-of-data/actions/workflows/ni-electricity.yml/dispatches';
 export const overviewCron = '2,17,32,47 * * * *';
@@ -26,7 +27,8 @@ export function scheduledDataset(cron, scheduledTime) {
 export function collectionDue(dataset, pointer, now = Date.now()) {
   if (!pointer?.records?.length) throw new Error('Electricity state has not been seeded');
   if (dataset === 'snapshot') {
-    const last = Date.parse(pointer.lastSuccess);
+    const stamps = [pointer.lastSuccess,pointer.lastAttempt].map(Date.parse).filter(Number.isFinite);
+    const last = stamps.length ? Math.max(...stamps) : NaN;
     return !Number.isFinite(last) || Math.floor(now / 900000) > Math.floor(last / 900000);
   }
   const today = ukDate.format(new Date(now));
@@ -70,12 +72,15 @@ export async function collectScheduledChecks(controller, env, request=fetch, now
   return Promise.allSettled([
     collectOnSchedule(controller,env,request,now),
     collectGasPreviewOnSchedule(controller,env,request),
+    collectAirQualityOnSchedule(controller,env,request),
   ]);
 }
 
 export default {
   async scheduled(controller, env) {
-    const [primary,preview]=await collectScheduledChecks(controller,env);
+    const [primary,preview,air]=await collectScheduledChecks(controller,env);
+    if(air.status==='fulfilled' && air.value.action==='dispatch')console.log(JSON.stringify(air.value));
+    if(air.status==='rejected')console.log(JSON.stringify({dataset:'air-quality',action:'failed',error:air.reason.message}));
     if (preview.status==='fulfilled' && preview.value.action==='dispatch') console.log(JSON.stringify(preview.value));
     if (preview.status==='rejected') console.log(JSON.stringify({dataset:'gas-preview',action:'failed',error:preview.reason.message}));
     if (primary.status==='rejected') throw primary.reason;

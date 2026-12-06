@@ -1,12 +1,10 @@
 'use client';
 
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, ChevronDown, Flame, Info, Moon, X, Zap } from 'lucide-react';
+import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, ChevronDown, Flame, Info, X, Zap } from 'lucide-react';
 import geography from '../roi-electricity/map-data.js';
 import type { GasSnapshot } from './types';
 import { coverageText } from './data';
-import { mountTheme } from '../electricity/theme.js';
-import '../electricity/theme.css';
 import './dashboard.css';
 
 type Region = 'ni' | 'roi';
@@ -241,11 +239,6 @@ export default function IrelandGasDashboard({ snapshot, controls, updateStatus }
 function GasDashboardContents({ controls, updateStatus }: { controls?: ReactNode; updateStatus?: ReactNode }) {
   const { snapshot, flows, total, power, corribUseShare, supplyUseGap, gasStart, gasEnd, gasHours, gasDate, gasDateCompact, clock, gasTimeZone, meteredHours, estimatedHours, niUnitCount } = useGas();
   const pageRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const controller = new AbortController();
-    if (pageRef.current) mountTheme(pageRef.current, controller.signal);
-    return () => controller.abort();
-  }, [snapshot.gasDay, snapshot.version]);
   const [view, setView] = useState<View>('overview');
   const [selected, setSelected] = useState<Flow | null>(null);
   const [detail, setDetail] = useState<Region | null>(null);
@@ -269,8 +262,7 @@ function GasDashboardContents({ controls, updateStatus }: { controls?: ReactNode
     <h1 className="gas-sr-only">All-Ireland gas</h1>
     <div className="gas-toolbar">
       <div className="gas-tabs" role="tablist" aria-label="Gas dashboard views"><button role="tab" aria-selected={view === 'overview'} aria-controls="gas-overview" id="gas-tab-overview" onClick={() => setView('overview')}>Overview</button><button role="tab" aria-selected={view === 'sources'} aria-controls="gas-sources-panel" id="gas-tab-sources" onClick={() => setView('sources')}>Definitions & sources</button></div>
-      <nav className="gas-dashboard-links" aria-label="Electricity dashboards"><a href="/dashboards/ni-electricity/">NI electricity <ArrowUpRight size={12} /></a><a href="/dashboards/roi-electricity/">ROI electricity <ArrowUpRight size={12} /></a></nav>
-      <button type="button" className="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><Moon size={15} /><span>Dark mode</span><span className="theme-toggle-track" aria-hidden="true" /></button>
+      <nav className="gas-dashboard-links" aria-label="Other dashboards"><a href="/dashboards/ni-electricity/">NI electricity <ArrowUpRight size={12} /></a><a href="/dashboards/roi-electricity/">ROI electricity <ArrowUpRight size={12} /></a><a href="/dashboards/air-quality/">Air quality <ArrowUpRight size={12} /></a></nav>
       <div className="gas-snapshot-stamp"><span>All-Ireland gas · <time dateTime={snapshot.gasDay}>{gasDateCompact}</time></span><small>{clock(gasStart)} to {clock(gasEnd)} {gasTimeZone} · {gasHours} hours</small></div>
     </div>
     <div className="gas-headlines" aria-label="All-island daily gas summary">

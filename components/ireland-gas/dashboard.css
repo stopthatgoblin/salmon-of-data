@@ -156,31 +156,31 @@
 .ireland-gas .gas-reuse-heading{font-size:21px;margin-top:24px}
 .gas-dashboard-footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--gas-line);padding-top:14px;font-size:9px;color:var(--gas-muted)}
 .gas-dashboard-footer>span:last-child{font:12px/1.5 Arial,sans-serif;letter-spacing:1.6px;white-space:nowrap}
-:root[data-electricity-theme=dark] .ireland-gas{--ink:#eeeae1;--gas-muted:#a7b8b6;--gas-line:#3d5356;--gas-import:#8fbfcc;--gas-iom:#9abac2;--gas-corrib:#80c9c6;--gas-cross-border:#abc69e;--gas-power:#ee9a85;--gas-other:#adc0a5;--gas-map-paper:#142327}
-:root[data-electricity-theme=dark] .ireland-gas .gas-land{fill:#1b2a2e;stroke:#35494b}
-:root[data-electricity-theme=dark] .ireland-gas .gas-roi-land{fill:#283b35;stroke:#648272}
-:root[data-electricity-theme=dark] .ireland-gas .gas-ni-land{fill:#324b40;stroke:#91b29e}
-:root[data-electricity-theme=dark] .ireland-gas .gas-lakes{stroke:#64877d}
-:root[data-electricity-theme=dark] .ireland-gas .gas-map-country{fill:#9eafaa}
-:root[data-electricity-theme=dark] .ireland-gas .gas-map-ni{fill:#c1d3c4}
-:root[data-electricity-theme=dark] .ireland-gas .gas-map-roi{fill:#aabdac}
-:root[data-electricity-theme=dark] .ireland-gas .gas-map-sea{fill:#99b2ae}
-:root[data-electricity-theme=dark] .ireland-gas .gas-map-callout rect{stroke:var(--gas-line)}
-:root[data-electricity-theme=dark] .ireland-gas .gas-map-leader{stroke:#78958e}
-:root[data-electricity-theme=dark] .ireland-gas .gas-place-labels{fill:#b5c9be}
-:root[data-electricity-theme=dark] .ireland-gas .gas-small-label{fill:#a7b8b6}
-:root[data-electricity-theme=dark] .ireland-gas .gas-iom-label{fill:#8ba8ac}
-:root[data-electricity-theme=dark] .ireland-gas .gas-field circle:first-child{fill:#80c9c612}
-:root[data-electricity-theme=dark] .ireland-gas .gas-map-compass{fill:#a7b8b6}
-:root[data-electricity-theme=dark] .ireland-gas .gas-map-compass path{stroke:#a7b8b6}
-:root[data-electricity-theme=dark] .ireland-gas .gas-region{border-color:var(--gas-line)}
-:root[data-electricity-theme=dark] .ireland-gas .gas-electricity-result{background:#342e2a;border-left-color:#bb8674}
-:root[data-electricity-theme=dark] .ireland-gas .gas-demand-track{background:#59473f}
-:root[data-electricity-theme=dark] .ireland-gas .gas-card-detail{border-top-color:var(--gas-line)!important}
-:root[data-electricity-theme=dark] .ireland-gas .gas-chart-grid>div{border-top-color:var(--gas-line)}
-:root[data-electricity-theme=dark] .ireland-gas .gas-chart-times small{color:var(--gas-muted)}
-:root[data-electricity-theme=dark] .ireland-gas .gas-dialog-backdrop{background:#00000088}
-:root[data-electricity-theme=dark] .ireland-gas .gas-detail-dialog{box-shadow:0 10px 70px #00000066}
+:root[data-site-theme=dark] .ireland-gas{--ink:#eeeae1;--gas-muted:#a7b8b6;--gas-line:#3d5356;--gas-import:#8fbfcc;--gas-iom:#9abac2;--gas-corrib:#80c9c6;--gas-cross-border:#abc69e;--gas-power:#ee9a85;--gas-other:#adc0a5;--gas-map-paper:#142327}
+:root[data-site-theme=dark] .ireland-gas .gas-land{fill:#1b2a2e;stroke:#35494b}
+:root[data-site-theme=dark] .ireland-gas .gas-roi-land{fill:#283b35;stroke:#648272}
+:root[data-site-theme=dark] .ireland-gas .gas-ni-land{fill:#324b40;stroke:#91b29e}
+:root[data-site-theme=dark] .ireland-gas .gas-lakes{stroke:#64877d}
+:root[data-site-theme=dark] .ireland-gas .gas-map-country{fill:#9eafaa}
+:root[data-site-theme=dark] .ireland-gas .gas-map-ni{fill:#c1d3c4}
+:root[data-site-theme=dark] .ireland-gas .gas-map-roi{fill:#aabdac}
+:root[data-site-theme=dark] .ireland-gas .gas-map-sea{fill:#99b2ae}
+:root[data-site-theme=dark] .ireland-gas .gas-map-callout rect{stroke:var(--gas-line)}
+:root[data-site-theme=dark] .ireland-gas .gas-map-leader{stroke:#78958e}
+:root[data-site-theme=dark] .ireland-gas .gas-place-labels{fill:#b5c9be}
+:root[data-site-theme=dark] .ireland-gas .gas-small-label{fill:#a7b8b6}
+:root[data-site-theme=dark] .ireland-gas .gas-iom-label{fill:#8ba8ac}
+:root[data-site-theme=dark] .ireland-gas .gas-field circle:first-child{fill:#80c9c612}
+:root[data-site-theme=dark] .ireland-gas .gas-map-compass{fill:#a7b8b6}
+:root[data-site-theme=dark] .ireland-gas .gas-map-compass path{stroke:#a7b8b6}
+:root[data-site-theme=dark] .ireland-gas .gas-region{border-color:var(--gas-line)}
+:root[data-site-theme=dark] .ireland-gas .gas-electricity-result{background:#342e2a;border-left-color:#bb8674}
+:root[data-site-theme=dark] .ireland-gas .gas-demand-track{background:#59473f}
+:root[data-site-theme=dark] .ireland-gas .gas-card-detail{border-top-color:var(--gas-line)!important}
+:root[data-site-theme=dark] .ireland-gas .gas-chart-grid>div{border-top-color:var(--gas-line)}
+:root[data-site-theme=dark] .ireland-gas .gas-chart-times small{color:var(--gas-muted)}
+:root[data-site-theme=dark] .ireland-gas .gas-dialog-backdrop{background:#00000088}
+:root[data-site-theme=dark] .ireland-gas .gas-detail-dialog{box-shadow:0 10px 70px #00000066}
 
 @media(max-width:600px){.gas-dashboard-footer>span:first-child{max-width:205px}}
 .gas-sources{padding:30px 0}
@@ -235,7 +235,7 @@
 .gas-chart-legend .gas-corrib-dot{background:var(--gas-chart-corrib)}
 .gas-loading{padding:24px 0;min-height:140px;color:var(--gas-muted)}
 .gas-loading button{margin:10px 16px 0 0}
-:root[data-electricity-theme=dark] .ireland-gas{--gas-chart-corrib:#e7b95a}
+:root[data-site-theme=dark] .ireland-gas{--gas-chart-corrib:#e7b95a}
 @media(max-width:1000px){.gas-toolbar{flex-wrap:wrap;gap:0 20px;padding-top:7px}.gas-tabs{flex:1 0 auto;gap:24px}.gas-tabs button{font-size:12px}.gas-dashboard-links{margin-left:0}.gas-snapshot-stamp{margin-left:auto;padding:8px 0}.gas-toolbar .theme-toggle{margin:7px 0}}
 @media(max-width:600px){.gas-toolbar{gap:0 14px}.gas-tabs{flex:1 1 100%;order:1;border-top:1px solid var(--gas-line)}.gas-dashboard-links{order:0;flex:1;gap:12px}.gas-dashboard-links a{font-size:10px}.gas-toolbar .theme-toggle{order:0;min-height:28px;font-size:10px}.gas-snapshot-stamp{order:0;flex:1 0 100%;padding:5px 0 10px;font-size:11px}.gas-snapshot-stamp small{font-size:9px}.gas-replay-mode{font-size:9px}.gas-date-controls select{max-width:150px}}
 .ireland-gas .gas-reading.gas-reading-unavailable{font:1rem/1.5 Arial,sans-serif;letter-spacing:0;color:var(--gas-muted);white-space:normal}

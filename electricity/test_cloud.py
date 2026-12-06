@@ -53,6 +53,11 @@ class CloudTests(unittest.TestCase):
         self.assertFalse(cloud.snapshot_recent(pointer, datetime.fromisoformat('2026-11-01T07:15:00+00:00')))
         self.assertFalse(cloud.snapshot_recent(None, NOW))
 
+    def test_failed_quarter_hour_does_not_repeat_mutations_in_duplicate_jobs(self):
+        pointer = {'lastSuccess': '2026-11-01T06:47:00Z', 'lastAttempt': '2026-11-01T07:02:00Z'}
+        self.assertTrue(cloud.snapshot_recent(pointer, datetime.fromisoformat('2026-11-01T07:14:59+00:00')))
+        self.assertFalse(cloud.snapshot_recent(pointer, datetime.fromisoformat('2026-11-01T07:15:00+00:00')))
+
     def test_incomplete_source_refresh_retains_a_coherent_accepted_grid_day(self):
         original = self.data('history')
         changed = copy.deepcopy(original)

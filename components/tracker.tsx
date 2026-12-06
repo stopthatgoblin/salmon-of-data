@@ -12,7 +12,7 @@ import { niceScale } from '@/lib/axis';
 type Metric={id:string;label:string;title:string;unit:string;geography:string;source:string;sourceUrl:string;history:Point[];latest:Point;anchor:Point;paths:Paths;description:string;why:string;mechanism:string;caveat:string;assumptions:string;frequency:string;decimals:number;historyStart:string;annual?:boolean;climate?:boolean;officialForecast?:number;analogues?:{period:string;change:number}[]};
 const frozenMetrics=frozen.metrics as Record<string,{anchor:Point;paths:Paths;assumptions:string}>;
 const metrics=(snapshot.metrics as Metric[]).map(m=>({...m,...frozenMetrics[m.id],latest:m.history[m.history.length-1]})).filter(m=>m.id!=='harvest').sort((a,b)=>a.id==='enso'?-1:b.id==='enso'?1:0);
-const colours={actual:'#173e46',high:'#b03931',medium:'#bd8124',low:'#287d7e'};
+const colours={actual:'var(--foreground)',high:'#b03931',medium:'#bd8124',low:'#287d7e'};
 const names={actual:'Published data',high:'High impact',medium:'Medium impact',low:'Low impact'};
 const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const monthLabel=(d:string,short=false)=>{const [y,m]=d.split('-').map(Number);return `${short?monthNames[m-1].slice(0,3):monthNames[m-1]} ${y}`};
@@ -29,15 +29,15 @@ function MetricChart({m}:{m:Metric}){
  return <div className="chart-frame" role="img" aria-label={`${m.title}. Published history and three conditional scenarios. Exact values are available in the data table below.`}>
   <ResponsiveContainer width="100%" height="100%" minWidth={0} initialDimension={{width:1000,height:335}}>
    <LineChart data={rows} margin={{top:22,right:20,left:3,bottom:8}} accessibilityLayer>
-    <ReferenceArea x1={monthNumber(m.anchor.date)} x2={end} fill="#e8eee9" fillOpacity={.5}/>
-    <CartesianGrid vertical={false} stroke="#d8dcd4" strokeDasharray="2 3"/>
-    <XAxis dataKey="x" type="number" domain={[start,end]} ticks={ticks} tickFormatter={x=>m.annual?`${Math.floor(x/12)}/${String(Math.floor(x/12)+1).slice(2)}`:monthLabel(monthDate(x),true)} tickLine={false} axisLine={{stroke:'#a6b4b0'}} tick={{fill:'#596c70',fontSize:12}} minTickGap={32} dy={10}/>
-    <YAxis domain={scale.domain} ticks={scale.ticks} tickFormatter={v=>m.id==='sugar'?`${Math.round(v*100)}¢`:m.unit.startsWith('US$')?`$${Math.round(v).toLocaleString('en-GB')}`:String(v)} tick={{fill:'#596c70',fontSize:12}} tickLine={false} axisLine={false} width={m.unit==='US$/tonne'?62:48} tickCount={5}/>
+    <ReferenceArea x1={monthNumber(m.anchor.date)} x2={end} fill="var(--chart-projection)" fillOpacity={.5}/>
+    <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="2 3"/>
+    <XAxis dataKey="x" type="number" domain={[start,end]} ticks={ticks} tickFormatter={x=>m.annual?`${Math.floor(x/12)}/${String(Math.floor(x/12)+1).slice(2)}`:monthLabel(monthDate(x),true)} tickLine={false} axisLine={{stroke:'#a6b4b0'}} tick={{fill:'var(--muted-foreground)',fontSize:12}} minTickGap={32} dy={10}/>
+    <YAxis domain={scale.domain} ticks={scale.ticks} tickFormatter={v=>m.id==='sugar'?`${Math.round(v*100)}¢`:m.unit.startsWith('US$')?`$${Math.round(v).toLocaleString('en-GB')}`:String(v)} tick={{fill:'var(--muted-foreground)',fontSize:12}} tickLine={false} axisLine={false} width={m.unit==='US$/tonne'?62:48} tickCount={5}/>
     {m.climate&&<ReferenceLine y={.5} stroke="#8b9690" strokeDasharray="3 4" label={{value:'El Niño threshold',position:'insideBottomLeft',fill:'#61716c',fontSize:12}}/>}
     <ReferenceLine x={monthNumber(m.anchor.date)} stroke="#93a39b" strokeDasharray="3 4"/>
     <Tooltip content={({active,payload,label})=>{if(!active||!payload?.length)return null;return <div className="chart-tooltip"><strong>{period(m,monthDate(Number(label)))}</strong>{[...payload].reverse().map(p=><div key={String(p.dataKey)}><span style={{color:p.color}}>{names[p.dataKey as keyof typeof names]}</span><b>{number(Number(p.value),m)} <small>{m.unit}</small></b></div>)}</div>}}/>
     {(['high','medium','low'] as const).map(k=><Line key={k} dataKey={k} type="linear" stroke={colours[k]} strokeWidth={2} strokeDasharray={k==='medium'?'7 4':k==='high'?'3 4':'10 5'} dot={m.annual?{r:3}:false} activeDot={{r:4}} connectNulls={false} isAnimationActive={false}/>)}
-    <Line dataKey="actual" type="linear" stroke={colours.actual} strokeWidth={3} dot={m.annual?{r:4}:false} activeDot={{r:5,stroke:'#fffdf8',strokeWidth:2}} connectNulls={false} isAnimationActive={false}/>
+    <Line dataKey="actual" type="linear" stroke={colours.actual} strokeWidth={3} dot={m.annual?{r:4}:false} activeDot={{r:5,stroke:'var(--paper)',strokeWidth:2}} connectNulls={false} isAnimationActive={false}/>
    </LineChart>
   </ResponsiveContainer>
  </div>

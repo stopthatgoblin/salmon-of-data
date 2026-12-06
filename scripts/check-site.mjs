@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { staticSecurityHeaders, headersFile } from './build-security.mjs';
 const root=path.resolve('dist/client');
 const posts=JSON.parse(fs.readFileSync('data/posts.json','utf8'));
-const routes=['','trackers/el-nino','trackers/ai','trackers/ai/calendar','dashboards/ni-elections','dashboards/ni-electricity','dashboards/roi-electricity','dashboards/ireland-gas','blog',...posts.map(p=>'blog/'+p.slug)];
+const routes=['','trackers/el-nino','trackers/ai','trackers/ai/calendar','dashboards/ni-elections','dashboards/ni-electricity','dashboards/roi-electricity','dashboards/ireland-gas','dashboards/air-quality','blog',...posts.map(p=>'blog/'+p.slug)];
 for(const route of routes){const file=route?path.join(root,route+'.html'):path.join(root,'index.html');assert.ok(fs.existsSync(file),file);const html=fs.readFileSync(file,'utf8');assert.ok(html.includes('Salmon'),`${route}: content`);assert.ok(!html.includes('Untitled site'),`${route}: title`);for(const m of html.matchAll(/(?:src|href)="(\/[^"#?]*)/g)){const target=m[1];if(target==='/'||target.startsWith('//'))continue;if(target.startsWith('/api/electricity/')){assert.ok(['/api/electricity/snapshot.json','/api/electricity/history.json'].includes(target),`Unknown electricity API link: ${target}`);continue;}if(target.startsWith('/api/gas/')){assert.equal(target,'/api/gas/manifest.json',`Unknown gas API link: ${target}`);continue;}const p=path.join(root,target);assert.ok(fs.existsSync(p)||fs.existsSync(path.join(p,'index.html'))||fs.existsSync(p.replace(/\/$/,'')+'.html'),`${route}: missing ${target}`)}console.log('OK /'+route);}
 const snapshot=JSON.parse(fs.readFileSync('data/dashboard.json','utf8'));
 for(const m of snapshot.metrics){assert.ok(fs.readFileSync(path.join(root,'data',m.id+'.csv'),'utf8').includes(String(m.latest.value)));}
@@ -32,3 +32,9 @@ assert.equal(roiHistory.dataBasis,'public-source-history');
 assert.ok(roiHistory.days.length>0);
 for(const s of roiHistory.series) assert.equal(s.expected,96);
 console.log('OK ROI route, navigation, accepted overview and real historical fallback');
+
+const airPage=fs.readFileSync(path.join(root,'dashboards/air-quality.html'),'utf8');
+for(const text of ['WHO 24-hour guideline','PM2.5','About the data','/dashboards/ni-electricity/','/dashboards/roi-electricity/','/dashboards/ireland-gas/'])assert.ok(airPage.includes(text),`Air quality page missing ${text}`);
+assert.ok(!/local preview|real data preview|automatic collection has not been enabled|saved snapshot/i.test(airPage));
+for(const html of pages){assert.equal((html.match(/class="theme-toggle"/g)||[]).length,1,'Exactly one shared navigation theme control per page');}
+console.log('OK air quality route, live copy and shared site theme');
