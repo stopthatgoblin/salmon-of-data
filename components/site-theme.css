@@ -196,3 +196,5 @@
 :root[data-site-theme=dark] .recharts-cartesian-grid line{stroke:var(--border)}
 :root[data-site-theme=dark] :is(.ai-scenario-card,.scenario-card,.ni-chart,.ai-chart-shell){background:var(--paper);border-color:var(--border)}
 :root[data-site-theme=dark] :is(.chart-brand,.scenario-heading>span,.tab-number){color:var(--muted-foreground)}
+
+:root[data-site-theme=dark] [class~="bg-[var(--teal)]"]{color:var(--background)}
