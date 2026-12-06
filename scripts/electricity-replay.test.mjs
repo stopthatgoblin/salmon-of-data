@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {test} from 'node:test';
 import {replaySnapshot,validateReplayManifest,mountReplay} from '../components/electricity/replay.js';
-import {applicableOutages} from '../components/electricity/asset-status.js';
+import {applicableOutages,assetStatusMarkup} from '../components/electricity/asset-status.js';
 const read=path=>JSON.parse(fs.readFileSync(path));
 const live=region=>read(`public/data/${region}-electricity/snapshot.json`);
 const day=(region,date)=>read(`public/data/electricity-replay/${region}/${date}.json`);
@@ -128,4 +128,13 @@ test('latest ROI restrictions retain unit, direction and exact interval boundari
   assert.equal(exports[0].availableMW,196);
   assert.equal(applicableOutages('greenlink',at('2026-12-06T23:00:00Z'))[0].availableMW,346);
   assert.equal(applicableOutages('greenlink',at('2026-12-07T00:00:00Z')).length,0);
+});
+
+test('live notices use current knowledge even when the generation snapshot is delayed',()=>{
+  const delayed={time:'2026-12-06T06:30:00Z'};
+  const now=Date.parse('2026-12-06T12:00:00Z');
+  assert.match(assetStatusMarkup('dublin-bay',delayed,{now}),/DB1 expected return 7 Dec/);
+  assert.equal(assetStatusMarkup('dublin-bay',{...delayed,replay:true},{now}),'');
+  assert.equal(assetStatusMarkup('dublin-bay',delayed,{now:Date.parse('2026-12-07T16:00:00Z')}),'');
+  assert.doesNotMatch(assetStatusMarkup('coolkeeragh',delayed,{now}),/C30 planned outage/);
 });

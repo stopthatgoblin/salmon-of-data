@@ -9,8 +9,10 @@ export function applicableOutages(assetId, data) {
     &&(!item.cancelledAt||at<Date.parse(item.cancelledAt))
     &&(!item.supersededAt||at<Date.parse(item.supersededAt)));
 }
-export function assetStatusMarkup(assetId, data, {compact=false}={}) {
-  const notes=applicableOutages(assetId,data);
+export function assetStatusMarkup(assetId, data, {compact=false,now=Date.now()}={}) {
+  // Live notices must not lag behind a delayed generation snapshot. The time
+  // machine still uses the selected historical time and its known notices.
+  const notes=applicableOutages(assetId,data.replay?data:{time:new Date(now).toISOString()});
   if(!notes.length)return '';
   // Individual unit scope matters, e.g. TH4 pumping is not a station outage.
   const shown=compact?notes.slice(0,2):notes;
