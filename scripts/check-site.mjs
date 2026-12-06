@@ -34,7 +34,7 @@ for(const s of roiHistory.series) assert.equal(s.expected,96);
 console.log('OK ROI route, navigation, accepted overview and real historical fallback');
 
 const airPage=fs.readFileSync(path.join(root,'dashboards/air-quality.html'),'utf8');
-for(const text of ['WHO 24-hour guideline','PM2.5','About the data','/dashboards/ni-electricity/','/dashboards/roi-electricity/','/dashboards/ireland-gas/'])assert.ok(airPage.includes(text),`Air quality page missing ${text}`);
+for(const text of ['WHO 24-hour guideline','PM<sub>2.5</sub>','About the data','/dashboards/ni-electricity/','/dashboards/roi-electricity/','/dashboards/ireland-gas/'])assert.ok(airPage.includes(text),`Air quality page missing ${text}`);
 assert.ok(!/local preview|real data preview|automatic collection has not been enabled|saved snapshot/i.test(airPage));
 for(const html of pages){assert.equal((html.match(/class="theme-toggle"/g)||[]).length,1,'Exactly one shared navigation theme control per page');}
 console.log('OK air quality route, live copy and shared site theme');
