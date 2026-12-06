@@ -56,7 +56,7 @@ function calendar(){const year=Number($('#calendar-year').value),lookup=new Map(
 $$('[data-view]').forEach(b=>b.onclick=()=>{if(data)switchView(b.dataset.view)});$$('[data-pollutant]').forEach(b=>b.onclick=()=>{if(!data)return;state.pollutant=b.dataset.pollutant;$$('[data-pollutant]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));options();render()});['station','trend-station'].forEach(id=>$('#'+id).onchange=e=>{state.station=e.target.value;options();render()});$('#hour').oninput=e=>{if(data){state.hour=Number(e.target.value);render()}};$('#play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('#play').textContent='▶';$('#play').setAttribute('aria-label','Play the last 24 hours')}else if(data){$('#play').textContent='Ⅱ';$('#play').setAttribute('aria-label','Pause replay');timer=setInterval(()=>{state.hour=(state.hour+1)%24;$('#hour').value=state.hour;render()},1000)}};$('#explore-trends').onclick=()=>{switchView('trends');$('.topbar').scrollIntoView({behavior:'smooth',block:'start'})};$$('[data-group]').forEach(b=>b.onclick=()=>{state.group=b.dataset.group;$$('[data-group]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderHistory()});['from','to','calendar-year'].forEach(id=>$('#'+id).onchange=renderHistory);$('#download').onclick=()=>{const blob=new Blob(['period,mean_ug_m3,valid_days\n'+historyRows.filter(r=>Number.isFinite(r[1])).map(([d,v,n])=>[d,v.toFixed(3),n].join(',')).join('\n')],{type:'text/csv'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=state.station+'-'+state.pollutant+'-'+state.group+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 
 function applySnapshot(snapshot){
- const wasCurrent=!data||state.hour===23,chosenTime=data?timeline[state.hour]:null,years=['from','to','calendar-year'].map(id=>$('#'+id).value);
+ const wasCurrent=!data||state.hour===23,chosenTime=data?timeline[state.hour]:null,years=data?['from','to','calendar-year'].map(id=>$('#'+id).value):null;
  data=snapshot;stations=data.stations;for(const s of stations)for(const v of Object.values(s.series))v.lookup=new Map(v.hourly);
  const counts=new Map(),currentStations=stations.filter(s=>s.series.pm25);for(const s of currentStations)for(const [t] of s.series.pm25.hourly)counts.set(t,(counts.get(t)||0)+1);
  const end=[...counts].filter(([,count])=>count>=Math.ceil(currentStations.length*.75)).map(([t])=>t).sort((a,b)=>b-a)[0];
@@ -64,7 +64,7 @@ function applySnapshot(snapshot){
  timeline=Array.from({length:24},(_,i)=>end-(23-i)*HOUR);state.hour=wasCurrent?23:Math.max(0,timeline.indexOf(chosenTime));$('#hour').value=state.hour;
  $('#snapshot-status').textContent='Official observations. Collected '+dateText(Date.parse(data.fetchedAt))+' at '+hourText(Date.parse(data.fetchedAt));
  $('#snapshot-date').textContent='Readings to '+dateText(end)+', '+hourText(end);$('#range-start').textContent=dateText(timeline[0])+', '+hourText(timeline[0]);$('#range-middle').textContent=hourText(timeline[12]);$('#range-end').textContent=hourText(timeline.at(-1));
- options();['from','to','calendar-year'].forEach((id,i)=>{if([...$('#'+id).options].some(o=>o.value===years[i]))$('#'+id).value=years[i]});render();
+ options();['from','to','calendar-year'].forEach((id,i)=>{if(years&&[...$('#'+id).options].some(o=>o.value===years[i]))$('#'+id).value=years[i]});render();
 }
 let liveVersion='',refreshing=false;
 async function refresh(){
