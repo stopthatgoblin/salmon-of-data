@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-16",
+  "asOf": "2026-12-06",
   "celtic": {
     "name": "Celtic Interconnector",
     "status": "under-construction",
@@ -45,7 +45,8 @@
       "end": "2026-12-13T23:59:00Z",
       "publishedAt": "2026-11-03T00:00:00Z",
       "latestOperatorUpdate": "https://www.mutual-energy.com/moyle-interconnector-repair-update/",
-      "latestOperatorUpdateDate": "2026-11-13"
+      "latestOperatorUpdateDate": "2026-11-13",
+      "supersededAt": "2026-12-05T00:00:00Z"
     },
     {
       "assetId": "coolkeeragh",
@@ -230,7 +231,8 @@
       "reason": "EirGrid/SONI outage plan lists a forced outage of AA3; other units are not covered",
       "source": "https://www.eirgrid.ie/sites/default/files/publications/Outage-Week-47-2026-09-2027.xlsx",
       "confidence": "EirGrid/SONI plan published 12 November; publication time unconfirmed, so the note is shown from 13 November. Times are estimates.",
-      "unavailableMW": 19
+      "unavailableMW": 19,
+      "supersededAt": "2026-12-05T00:00:00Z"
     },
     {
       "assetId": "turlough-hill",
@@ -246,7 +248,8 @@
       "reason": "EirGrid/SONI plan lists a forced outage for TH4; no reason or pumping scope specified",
       "source": "https://www.eirgrid.ie/sites/default/files/publications/Outage-Week-47-2026-09-2027.xlsx",
       "confidence": "EirGrid/SONI plan published 12 November; publication time unconfirmed, so the note is shown from 13 November. Times are estimates.",
-      "unavailableMW": 73
+      "unavailableMW": 73,
+      "supersededAt": "2026-12-04T11:40:59Z"
     },
     {
       "assetId": "aughinish",
@@ -277,14 +280,290 @@
       "display": "C30 planned outage 4–7 Dec 2026",
       "reason": "EirGrid/SONI plan lists a scheduled C30 outage; separate from the current forced outage",
       "source": "https://www.eirgrid.ie/sites/default/files/publications/Outage-Week-47-2026-09-2027.xlsx",
-      "confidence": "EirGrid/SONI plan published 12 November; publication time unconfirmed, so the note is shown from 13 November. Times are estimates."
+      "confidence": "EirGrid/SONI plan published 12 November; publication time unconfirmed, so the note is shown from 13 November. Times are estimates. Cancelled by ESB Trading UMM revision 2 on 27 November; retained only as a historical source record.",
+      "cancelledAt": "2026-11-27T16:12:27Z",
+      "cancellationReason": "No longer required",
+      "cancellationSource": "https://umm.nordpoolgroup.com/#/messages/5e99ec37-99d5-42f6-b894-5e2bc1cd9d02/2"
+    },
+    {
+      "assetId": "dublin-bay",
+      "unitIds": [
+        "GU_400500"
+      ],
+      "scope": "DB1",
+      "start": "2026-12-06T00:36:00Z",
+      "end": "2026-12-07T16:00:00Z",
+      "publishedAt": "2026-12-06T10:47:50Z",
+      "display": "DB1 expected return 7 Dec 2026",
+      "availableMW": 0,
+      "unavailableMW": 415,
+      "reason": "High temp on HV bypass valve",
+      "source": "https://umm.nordpoolgroup.com/#/messages/9a57e511-b84b-4c80-9420-9504f64efdb6/6",
+      "confidence": "Primary ESB Trading UMM revision 6; reviewed 6 December 2026",
+      "messageId": "9a57e511-b84b-4c80-9420-9504f64efdb6",
+      "version": 6
+    },
+    {
+      "assetId": "moneypoint",
+      "unitIds": [
+        "GU_400272"
+      ],
+      "scope": "MP3 partial restriction",
+      "start": "2026-11-27T11:00:00Z",
+      "end": "2026-12-14T22:00:00Z",
+      "publishedAt": "2026-12-04T10:22:42Z",
+      "display": "MP3: 125 MW available to 14 Dec 2026",
+      "availableMW": 125,
+      "unavailableMW": 160,
+      "reason": "HFO Capacity",
+      "source": "https://umm.nordpoolgroup.com/#/messages/512d5455-a498-4bbf-8d0a-bb3887b0def0/2",
+      "confidence": "Primary ESB Trading UMM revision 2; reviewed 6 December 2026",
+      "messageId": "512d5455-a498-4bbf-8d0a-bb3887b0def0",
+      "version": 2
+    },
+    {
+      "assetId": "kilroot",
+      "unitIds": [
+        "GU_500825"
+      ],
+      "scope": "KGT2",
+      "start": "2026-12-10T08:00:00Z",
+      "end": "2026-12-10T20:00:00Z",
+      "publishedAt": "2026-12-04T08:37:03Z",
+      "display": "KGT2 expected return 10 Dec 2026",
+      "availableMW": 0,
+      "unavailableMW": 29,
+      "reason": "Generator transformer maintenance",
+      "source": "https://umm.nordpoolgroup.com/#/messages/5874f8a4-ca7f-423d-9f43-50d76b1a50ec/1",
+      "confidence": "Primary TTEP Kilroot Power Ltd UMM revision 1; reviewed 6 December 2026",
+      "messageId": "5874f8a4-ca7f-423d-9f43-50d76b1a50ec",
+      "version": 1
+    },
+    {
+      "assetId": "edenderry",
+      "unitIds": [
+        "GU_401860"
+      ],
+      "scope": "ED1 partial restriction",
+      "start": "2026-11-23T09:10:00Z",
+      "end": "2026-12-10T23:00:00Z",
+      "publishedAt": "2026-12-03T10:05:52Z",
+      "display": "ED1: 95 MW available to 10 Dec 2026",
+      "availableMW": 95,
+      "unavailableMW": 23,
+      "reason": "Technical issues",
+      "source": "https://umm.nordpoolgroup.com/#/messages/20214efa-d4a6-4d36-b807-b63d5f861d34/12",
+      "confidence": "Primary Bord na Mona Powergen Ltd UMM revision 12; reviewed 6 December 2026",
+      "messageId": "20214efa-d4a6-4d36-b807-b63d5f861d34",
+      "version": 12
+    },
+    {
+      "assetId": "coolkeeragh",
+      "unitIds": [
+        "GU_500041"
+      ],
+      "scope": "CGT8 partial restriction",
+      "start": "2026-12-02T17:54:00Z",
+      "end": "2026-12-11T18:00:00Z",
+      "publishedAt": "2026-12-02T17:58:40Z",
+      "display": "CGT8: 26 MW available to 11 Dec 2026",
+      "availableMW": 26,
+      "unavailableMW": 27,
+      "reason": "Further work required",
+      "source": "https://umm.nordpoolgroup.com/#/messages/54fea87f-5454-4b5f-a074-2fa6146de0ba/9",
+      "confidence": "Primary ESB Trading UMM revision 9; reviewed 6 December 2026",
+      "messageId": "54fea87f-5454-4b5f-a074-2fa6146de0ba",
+      "version": 9
+    },
+    {
+      "assetId": "ringsend-flexgen",
+      "unitIds": [
+        "GU_403610"
+      ],
+      "scope": "Ringsend Flexgen",
+      "start": "2026-12-02T07:44:00Z",
+      "end": "2026-12-14T19:00:00Z",
+      "publishedAt": "2026-12-02T14:21:19Z",
+      "display": "Ringsend Flexgen expected return 14 Dec 2026",
+      "availableMW": 0,
+      "unavailableMW": 64,
+      "reason": "High NOx issue",
+      "source": "https://umm.nordpoolgroup.com/#/messages/e682ece4-9e4a-4b2e-988f-b33e345b5202/4",
+      "confidence": "Primary ESB Trading UMM revision 4; reviewed 6 December 2026",
+      "messageId": "e682ece4-9e4a-4b2e-988f-b33e345b5202",
+      "version": 4
+    },
+    {
+      "assetId": "tynagh",
+      "unitIds": [
+        "GU_400530"
+      ],
+      "scope": "TYC",
+      "start": "2026-11-27T23:00:00Z",
+      "end": "2026-12-08T20:00:00Z",
+      "publishedAt": "2026-12-01T09:32:19Z",
+      "display": "TYC expected return 8 Dec 2026",
+      "availableMW": 0,
+      "unavailableMW": 404,
+      "reason": "HRSG tube leak",
+      "source": "https://umm.nordpoolgroup.com/#/messages/0a0cfcc9-e1ae-495f-bb90-45818ee749da/2",
+      "confidence": "Primary Tynagh Energy Limited UMM revision 2; reviewed 6 December 2026",
+      "messageId": "0a0cfcc9-e1ae-495f-bb90-45818ee749da",
+      "version": 2
+    },
+    {
+      "assetId": "huntstown",
+      "unitIds": [
+        "GU_400540"
+      ],
+      "scope": "HN2 partial restriction",
+      "start": "2026-12-11T19:00:00Z",
+      "end": "2026-12-11T20:00:00Z",
+      "publishedAt": "2026-11-24T16:35:55Z",
+      "display": "HN2: 121 MW available to 11 Dec 2026",
+      "availableMW": 121,
+      "unavailableMW": 279,
+      "reason": "ST leak repair",
+      "source": "https://umm.nordpoolgroup.com/#/messages/7cb2cbb1-9fe8-45ca-85dd-c8be06baf406/1",
+      "confidence": "Primary Huntstown Power Company Limited UMM revision 1; reviewed 6 December 2026",
+      "messageId": "7cb2cbb1-9fe8-45ca-85dd-c8be06baf406",
+      "version": 1
+    },
+    {
+      "assetId": "huntstown",
+      "unitIds": [
+        "GU_400540"
+      ],
+      "scope": "HN2",
+      "start": "2026-12-11T20:00:00Z",
+      "end": "2026-12-14T01:00:00Z",
+      "publishedAt": "2026-11-24T16:35:55Z",
+      "display": "HN2 expected return 14 Dec 2026",
+      "availableMW": 0,
+      "unavailableMW": 400,
+      "reason": "ST leak repair",
+      "source": "https://umm.nordpoolgroup.com/#/messages/7cb2cbb1-9fe8-45ca-85dd-c8be06baf406/1",
+      "confidence": "Primary Huntstown Power Company Limited UMM revision 1; reviewed 6 December 2026",
+      "messageId": "7cb2cbb1-9fe8-45ca-85dd-c8be06baf406",
+      "version": 1
+    },
+    {
+      "assetId": "edenderry",
+      "unitIds": [
+        "GU_401860"
+      ],
+      "scope": "ED1",
+      "start": "2026-12-26T12:00:00Z",
+      "end": "2027-01-01T08:00:00Z",
+      "publishedAt": "2026-02-05T10:36:06Z",
+      "display": "ED1 expected return 1 Jan 2027",
+      "availableMW": 0,
+      "unavailableMW": 118,
+      "reason": "Planned Maintenance",
+      "source": "https://umm.nordpoolgroup.com/#/messages/84722494-628d-4152-828a-3c718f5d3a8a/2",
+      "confidence": "Primary Bord na Mona Powergen Ltd UMM revision 2; reviewed 6 December 2026",
+      "messageId": "84722494-628d-4152-828a-3c718f5d3a8a",
+      "version": 2
+    },
+    {
+      "assetId": "moyle",
+      "scope": "Pole 1 restriction",
+      "start": "2026-10-26T05:00:00Z",
+      "end": "2026-12-13T23:30:00Z",
+      "published": "2026-12-04",
+      "publishedAt": "2026-12-05T00:00:00Z",
+      "display": "Expected full capacity 13 Dec 2026",
+      "availableMW": 250,
+      "unavailableMW": 200,
+      "reason": "EirGrid/SONI plan: partial interconnector restriction",
+      "source": "https://cms.eirgrid.ie/sites/default/files/publications/Outage-Week-50-2026-12-2027.xlsx",
+      "confidence": "EirGrid/SONI plan published 4 December; exact publication time not supplied, so this version is applied from 5 December."
+    },
+    {
+      "assetId": "ardnacrusha",
+      "scope": "AA3",
+      "start": "2026-09-18T19:00:00Z",
+      "end": "2027-07-30T19:00:00Z",
+      "published": "2026-12-04",
+      "publishedAt": "2026-12-05T00:00:00Z",
+      "display": "AA3 plan: return 30 Jul 2027",
+      "availableMW": 0,
+      "unavailableMW": 19,
+      "reason": "EirGrid/SONI plan: forced outage of AA3; other units are not covered",
+      "source": "https://cms.eirgrid.ie/sites/default/files/publications/Outage-Week-50-2026-12-2027.xlsx",
+      "confidence": "EirGrid/SONI plan published 4 December; exact publication time not supplied, so this version is applied from 5 December.",
+      "unitIds": [
+        "GU_400202"
+      ]
+    },
+    {
+      "assetId": "greenlink",
+      "scope": "ROI to GB export restriction",
+      "direction": "ROI to GB",
+      "start": "2026-12-05T00:00:00Z",
+      "end": "2026-12-06T23:00:00Z",
+      "publishedAt": "2026-12-05T14:29:00Z",
+      "display": "Exports to GB limited to 196 MW",
+      "availableMW": 196,
+      "unavailableMW": 308,
+      "reason": "EirGrid TSO requires the transfer capacity on the Greenlink Interconnector to be restricted for exports, from Eirgrid to GB",
+      "source": "https://umm.nordpoolgroup.com/#/messages/0fc6d24e-6c58-4e17-a599-b25e5f994ea1/4",
+      "confidence": "Primary Greenlink UMM revision 4; export direction only",
+      "messageId": "0fc6d24e-6c58-4e17-a599-b25e5f994ea1",
+      "version": 4
+    },
+    {
+      "assetId": "greenlink",
+      "scope": "ROI to GB export restriction",
+      "direction": "ROI to GB",
+      "start": "2026-12-06T23:00:00Z",
+      "end": "2026-12-06T23:30:00Z",
+      "publishedAt": "2026-12-05T14:29:00Z",
+      "display": "Exports to GB limited to 346 MW",
+      "availableMW": 346,
+      "unavailableMW": 158,
+      "reason": "EirGrid TSO requires the transfer capacity on the Greenlink Interconnector to be restricted for exports, from Eirgrid to GB",
+      "source": "https://umm.nordpoolgroup.com/#/messages/0fc6d24e-6c58-4e17-a599-b25e5f994ea1/4",
+      "confidence": "Primary Greenlink UMM revision 4; export direction only",
+      "messageId": "0fc6d24e-6c58-4e17-a599-b25e5f994ea1",
+      "version": 4
+    },
+    {
+      "assetId": "greenlink",
+      "scope": "ROI to GB export restriction",
+      "direction": "ROI to GB",
+      "start": "2026-12-06T23:30:00Z",
+      "end": "2026-12-07T00:00:00Z",
+      "publishedAt": "2026-12-05T14:29:00Z",
+      "display": "Exports to GB limited to 496 MW",
+      "availableMW": 496,
+      "unavailableMW": 8,
+      "reason": "EirGrid TSO requires the transfer capacity on the Greenlink Interconnector to be restricted for exports, from Eirgrid to GB",
+      "source": "https://umm.nordpoolgroup.com/#/messages/0fc6d24e-6c58-4e17-a599-b25e5f994ea1/4",
+      "confidence": "Primary Greenlink UMM revision 4; export direction only",
+      "messageId": "0fc6d24e-6c58-4e17-a599-b25e5f994ea1",
+      "version": 4
     }
   ],
   "review": {
-    "date": "2026-11-16",
+    "date": "2026-12-06",
     "source": "https://www.eirgrid.ie/industry/customer-information/outage-information",
-    "plan": "https://www.eirgrid.ie/sites/default/files/publications/Outage-Week-47-2026-09-2027.xlsx",
-    "planPublished": "2026-11-12",
-    "note": "EirGrid/SONI plan is indicative and may lag newer market notices. Exact publication time was not supplied; new notes become visible from 13 November. Plan dates do not prove actual return to service."
+    "plan": "https://cms.eirgrid.ie/sites/default/files/publications/Outage-Week-50-2026-12-2027.xlsx",
+    "planPublished": "2026-12-04",
+    "marketNotices": "https://umm.nordpoolgroup.com/",
+    "marketQuery": {
+      "areas": "10Y1001A1001A59C",
+      "eventStartDate": "2026-12-01T00:00:00Z",
+      "eventStopDate": "2027-04-01T00:00:00Z"
+    },
+    "note": "Current and near-term mapped generator and Greenlink notices checked against the latest published UMM revisions. Cancelled notices are suppressed from their cancellation publication time. The 4 December EirGrid/SONI plan supplies the Moyle and AA3 notes; exact publication time was not supplied, so these versions apply from 5 December. Notes describe unit restrictions and expected dates, not metered generation. Programme-only entries after December are not imported.",
+    "availabilityCrossCheck": {
+      "time": "2026-12-06T06:30:00Z",
+      "source": "https://salmonofdata.com/api/electricity/manifest.json",
+      "unitId": "GU_503730",
+      "availableMW": 244,
+      "generationEstimateMW": 113,
+      "decision": "Do not display the B32 forced-outage entry from the 4 December plan: newer SEMO declared availability and dispatch estimates show the unit available and running."
+    }
   }
 }

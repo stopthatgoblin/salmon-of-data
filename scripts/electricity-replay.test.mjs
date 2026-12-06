@@ -92,3 +92,40 @@ test('EirGrid outage updates preserve notice timing, unit scope and estimated en
   assert.equal(applicableOutages('dublin-bay',{time:'2026-11-17T00:00:00Z'}).length,0);
   assert.equal(applicableOutages('turlough-hill',{time:'2026-11-24T12:00:00Z'})[0].scope,'TH4');
 });
+
+test('cancelled C30 outage is suppressed while the separate CGT8 restriction remains',()=>{
+  const notes=applicableOutages('coolkeeragh',{time:'2026-12-06T12:00:00Z'});
+  assert.equal(notes.length,1);
+  assert.deepEqual(notes[0].unitIds,['GU_500041']);
+  assert.equal(notes[0].availableMW,26);
+  assert.match(notes[0].display,/11 Dec 2026/);
+  assert.equal(applicableOutages('coolkeeragh',{time:'2026-12-11T18:00:00Z'}).length,0);
+});
+
+test('new plan versions replace old notes without rewriting the historical view',()=>{
+  const before=applicableOutages('moyle',{time:'2026-12-04T12:00:00Z'});
+  const after=applicableOutages('moyle',{time:'2026-12-06T12:00:00Z'});
+  assert.equal(before.length,1);
+  assert.equal(after.length,1);
+  assert.notEqual(before[0].source,after[0].source);
+  assert.match(after[0].source,/Week-50/);
+  assert.equal(after[0].availableMW,250);
+  // Newer declared availability and dispatch contradict the plan-only B32 entry.
+  assert.equal(applicableOutages('ballylumford',{time:'2026-12-06T12:00:00Z'}).length,0);
+});
+
+test('latest ROI restrictions retain unit, direction and exact interval boundaries',()=>{
+  const at=time=>({time});
+  const mp=applicableOutages('moneypoint',at('2026-12-06T12:00:00Z'));
+  assert.equal(mp.length,1);
+  assert.deepEqual(mp[0].unitIds,['GU_400272']);
+  assert.equal(mp[0].availableMW,125);
+  assert.equal(applicableOutages('dublin-bay',at('2026-12-07T16:00:00Z')).length,0);
+  assert.equal(applicableOutages('turlough-hill',at('2026-12-06T12:00:00Z')).length,0);
+  const exports=applicableOutages('greenlink',at('2026-12-06T12:00:00Z'));
+  assert.equal(exports.length,1);
+  assert.equal(exports[0].direction,'ROI to GB');
+  assert.equal(exports[0].availableMW,196);
+  assert.equal(applicableOutages('greenlink',at('2026-12-06T23:00:00Z'))[0].availableMW,346);
+  assert.equal(applicableOutages('greenlink',at('2026-12-07T00:00:00Z')).length,0);
+});
