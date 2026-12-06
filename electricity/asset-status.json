@@ -480,23 +480,6 @@
       "confidence": "EirGrid/SONI plan published 4 December; exact publication time not supplied, so this version is applied from 5 December."
     },
     {
-      "assetId": "ballylumford",
-      "scope": "B32",
-      "start": "2026-11-21T22:30:00Z",
-      "end": "2026-12-21T23:30:00Z",
-      "published": "2026-12-04",
-      "publishedAt": "2026-12-05T00:00:00Z",
-      "display": "B32 plan: return 21 Dec 2026",
-      "availableMW": 0,
-      "unavailableMW": 249,
-      "reason": "EirGrid/SONI plan: forced outage of B32; other units are not covered",
-      "source": "https://cms.eirgrid.ie/sites/default/files/publications/Outage-Week-50-2026-12-2027.xlsx",
-      "confidence": "EirGrid/SONI plan published 4 December; exact publication time not supplied, so this version is applied from 5 December.",
-      "unitIds": [
-        "GU_503730"
-      ]
-    },
-    {
       "assetId": "ardnacrusha",
       "scope": "AA3",
       "start": "2026-09-18T19:00:00Z",
@@ -573,6 +556,14 @@
       "eventStartDate": "2026-12-01T00:00:00Z",
       "eventStopDate": "2027-04-01T00:00:00Z"
     },
-    "note": "Current and near-term mapped generator and Greenlink notices checked against the latest published UMM revisions. Cancelled notices are suppressed from their cancellation publication time. The 4 December EirGrid/SONI plan supplies the Moyle, B32 and AA3 notes; exact publication time was not supplied, so these versions apply from 5 December. Notes describe unit restrictions and expected dates, not metered generation. Programme-only entries after December are not imported."
+    "note": "Current and near-term mapped generator and Greenlink notices checked against the latest published UMM revisions. Cancelled notices are suppressed from their cancellation publication time. The 4 December EirGrid/SONI plan supplies the Moyle and AA3 notes; exact publication time was not supplied, so these versions apply from 5 December. Notes describe unit restrictions and expected dates, not metered generation. Programme-only entries after December are not imported.",
+    "availabilityCrossCheck": {
+      "time": "2026-12-06T06:30:00Z",
+      "source": "https://salmonofdata.com/api/electricity/manifest.json",
+      "unitId": "GU_503730",
+      "availableMW": 244,
+      "generationEstimateMW": 113,
+      "decision": "Do not display the B32 forced-outage entry from the 4 December plan: newer SEMO declared availability and dispatch estimates show the unit available and running."
+    }
   }
 }

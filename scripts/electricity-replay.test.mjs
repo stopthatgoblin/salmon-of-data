@@ -110,7 +110,8 @@ test('new plan versions replace old notes without rewriting the historical view'
   assert.notEqual(before[0].source,after[0].source);
   assert.match(after[0].source,/Week-50/);
   assert.equal(after[0].availableMW,250);
-  assert.deepEqual(applicableOutages('ballylumford',{time:'2026-12-06T12:00:00Z'})[0].unitIds,['GU_503730']);
+  // Newer declared availability and dispatch contradict the plan-only B32 entry.
+  assert.equal(applicableOutages('ballylumford',{time:'2026-12-06T12:00:00Z'}).length,0);
 });
 
 test('latest ROI restrictions retain unit, direction and exact interval boundaries',()=>{
