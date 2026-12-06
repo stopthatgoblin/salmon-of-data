@@ -5,7 +5,9 @@ const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 
 export function applicableOutages(assetId, data) {
   const at=Date.parse(data.time);
-  return metadata.outages.filter(item=>item.assetId===assetId&&at>=Date.parse(item.start)&&at<Date.parse(item.end)&&at>=Date.parse(item.publishedAt));
+  return metadata.outages.filter(item=>item.assetId===assetId&&at>=Date.parse(item.start)&&at<Date.parse(item.end)&&at>=Date.parse(item.publishedAt)
+    &&(!item.cancelledAt||at<Date.parse(item.cancelledAt))
+    &&(!item.supersededAt||at<Date.parse(item.supersededAt)));
 }
 export function assetStatusMarkup(assetId, data, {compact=false}={}) {
   const notes=applicableOutages(assetId,data);

@@ -113,7 +113,7 @@ export function mountOverview(root, data, map, events, signal) {
         ? `<span class="flow-route" aria-label="${direction}">${escape(direction)}</span>`
         : `<span class="flow-route" aria-label="${direction}"><span>ROI</span><b aria-hidden="true">${importing ? '←' : flow.value < 0 ? '→' : '↔'}</b><span>Wales</span></span>`}</div>
       <div class="capacity-track"><span style="width:${Math.min(100, ratio ?? 0)}%"></span><small class="capacity-percent">${percent(ratio)}</small></div>
-      <div class="flow-capacity"><b>${n(flow.capacity)} MW</b> ${escape(flow.capacityLabel)}</div>`;
+      <div class="flow-capacity"><b>${n(flow.capacity)} MW</b> ${escape(flow.capacityLabel)}</div>${assetStatusMarkup(flow.id,data)}`;
   }
   const stationCards = root.querySelector('#station-cards');
   data.stations.forEach(station => {
