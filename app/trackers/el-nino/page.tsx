@@ -1,3 +1,76 @@
 import { Tracker } from '@/components/tracker';
-export const metadata={title:'El Niño Impact Tracker',description:'Track the 2026–27 El Niño, coffee and food prices against three frozen impact scenarios.'};
-export default function ElNino(){return <main className="wrap tracker-page"><div className="tracker-heading"><div><a className="back-link" href="/#trackers">← All trackers</a><p className="eyebrow">Climate & the economy · Tracker 01</p><h1>El Niño Impact Tracker<span>.</span></h1><p>Will a warming Pacific lead to a more expensive food basket?</p></div></div><div className="hypothesis"><span>The hypothesis</span><p>The 2026–27 El Niño will damage exposed harvests and raise food prices, with costs persisting after the weather event ends.</p></div><Tracker/><section id="methodology" className="methodology"><p className="eyebrow">Reading the evidence</p><h2>A hypothesis, not a foregone conclusion.</h2><div className="method-grid"><div><h3>01. Follow the chain</h3><p>Pacific warming can alter growing conditions. Harvest losses can tighten supplies. Commodity prices can pass through to households. Look for corroborating evidence along the chain; the eight panels are not eight independent votes.</p></div><div><h3>02. Keep the original forecast</h3><p>High, Medium and Low scenarios were frozen on 7 September 2026. They are judgement-based paths, not probabilities. Prices show total changes from the anchor, not an isolated El Niño effect. New observations should be compared with these unchanged paths.</p></div><div><h3>03. Let the evidence disagree</h3><p>Good harvests elsewhere, inventories and trade can cushion local losses. Stable prices would weaken the broad food-inflation hypothesis even if regional crop damage is severe. Energy prices, currencies and policy must also be considered.</p></div></div><div className="method-note"><p><strong>Data & provenance:</strong> Published observations are refreshed separately from the original scenario freeze. Each chart shows its latest source period. The dated update reports record new observations and revisions; original forecast anchors remain unchanged.</p><p><strong>Scope:</strong> Global price benchmarks, UK household food prices. Robusta coffee adds a focused Southeast Asian exposure. Crop-yield and satellite crop-stress data are not included in the displayed panels.</p><p><strong>Original climate context:</strong> The background publications available at the forecast date informed the frozen 2026–27 scenarios. RONI observations and the projected peak are different measures in time. <a href="https://public.wmo.int/news/media-centre/el-nino-set-become-very-strong-raising-risks-of-extreme-weather-2027" target="_blank" rel="noreferrer">Read the 3 September WMO update ↗</a></p><div className="method-links"><a href="/data/sources.json" download>Source manifest ↓</a><a href="/data/scenarios-v1.json" download>Frozen scenarios ↓</a><a href="/data/dashboard.json" download>Full dashboard data ↓</a><a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/outlook/" target="_blank" rel="noreferrer">Official NOAA outlook ↗</a></div></div></section></main>}
+import snapshot from '@/data/dashboard.json';
+export const metadata = {
+  title: 'El Niño Impact Tracker',
+  description:
+    'Follow Pacific temperatures and food prices against three illustrative scenarios.',
+};
+export default function ElNino() {
+  return (
+    <main className="wrap tracker-page">
+      <div className="tracker-heading">
+        <div>
+          <a className="back-link" href="/#trackers">
+            ← All trackers
+          </a>
+          <p className="eyebrow">Climate & the economy. Tracker 01</p>
+          <h1>
+            El Niño Impact Tracker<span>.</span>
+          </h1>
+          <p>
+            Follow Pacific temperatures, international food prices and UK
+            grocery prices.
+          </p>
+        </div>
+      </div>
+      <Tracker />
+      <details id="methodology" className="data-details tracker-methodology">
+        <summary>
+          Sources and methodology <span>+</span>
+        </summary>
+        <div className="details-body">
+          <p>
+            Data updated{' '}
+            {new Date(snapshot.asOf + 'T00:00:00Z').toLocaleDateString(
+              'en-GB',
+              {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+                timeZone: 'UTC',
+              },
+            )}
+            . Each chart shows the period of its latest observation.{' '}
+            <a href={`/data/refresh-${snapshot.asOf}.json`} download>
+              Update details ↓
+            </a>
+          </p>
+          <p>
+            The scenarios use starting values and assumptions recorded on 7
+            September 2026. They illustrate different degrees of warming and
+            price pressure. The temperature scenarios cover the period to
+            mid-2027; the price scenarios run to August 2029.
+          </p>
+          <div className="method-links">
+            <a href="/data/sources.json" download>
+              Source files ↓
+            </a>
+            <a href="/data/scenarios-v1.json" download>
+              Original assumptions and scenarios ↓
+            </a>
+            <a href="/data/dashboard.json" download>
+              Full dashboard data ↓
+            </a>
+            <a
+              href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/outlook/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Official NOAA outlook ↗
+            </a>
+          </div>
+        </div>
+      </details>
+    </main>
+  );
+}
