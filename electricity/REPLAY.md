@@ -83,6 +83,6 @@ residual, so it is not added twice.
 reviewed on 6 December 2026 against the 4 December EirGrid/SONI outage plan and the latest Nord Pool UMM revisions for current and near-term mapped assets. The plan may lag newer market notices; exact plan publication times are not provided, so the 4 December plan versions are shown from 5 December. Return notes are specific to the affected units and
 appear only after publication, during the relevant event window. An expired
 estimate does not prove the asset returned; refresh the metadata from its linked
-operator notice when a new expectation is published. Cancelled and superseded notes stop applying from the relevant publication timestamp; earlier source records remain available for historical views. Outage annotations are reviewed metadata, separate from the automatic generation and availability collectors. Zero output alone does not
+operator notice when a new expectation is published. Live outage notes use the current clock so a delayed generation snapshot does not hide newer notices. Time-machine notes use the selected historical time. Cancelled and superseded notes stop applying from the relevant publication timestamp; earlier source records remain available for historical views. Outage annotations are reviewed metadata, separate from the automatic generation and availability collectors. Zero output alone does not
 create an outage note. Celtic is a planned 700 MW connector, expected Q4 2028,
 drawn schematically from Claycastle and excluded from operating import totals.
