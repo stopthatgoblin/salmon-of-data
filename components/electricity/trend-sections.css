@@ -1,0 +1,9 @@
+:is(.ni-electricity,.roi-electricity) .trend-section-bar{flex-wrap:wrap;gap:8px 24px}
+:is(.ni-electricity,.roi-electricity) .trend-sections{flex-wrap:wrap;gap:0 25px;justify-content:flex-start}
+:is(.ni-electricity,.roi-electricity) .trend-section-bar>p{white-space:nowrap}
+:is(.ni-electricity,.roi-electricity) [data-trend-section][hidden],
+:is(.ni-electricity,.roi-electricity) [data-resolution][hidden]{display:none}
+@media(max-width:650px){
+ :is(.ni-electricity,.roi-electricity) .trend-sections{gap:0 20px;justify-content:flex-start}
+ :is(.ni-electricity,.roi-electricity) .trend-sections button{padding-block:10px}
+}
