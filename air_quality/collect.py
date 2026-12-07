@@ -95,6 +95,28 @@ def ni_rows(raw):
     if isinstance(t,(int,float)) and isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v) and v>=0:result[p][int(t)]=float(v)
  return result
 
+def epa_rows(raw,code):
+ # Parse the public station chart as data; never execute embedded JavaScript.
+ text=raw.decode('utf-8-sig');match=re.search(r'var monitor\s*=\s*',text)
+ if not match:raise ValueError('EPA station metadata missing')
+ monitor=json.JSONDecoder().raw_decode(text[match.end():])[0]
+ if monitor.get('code')!=code:raise ValueError('EPA station code mismatch')
+ result=defaultdict(dict)
+ for name,points in re.findall(r"name:\s*'([^']+)'.*?data:\s*\[(.*?)//endforeach",text,re.S):
+  pollutant=POLLUTANTS.get(re.sub(r'<[^>]+>','',name))
+  if not pollutant:continue
+  for match in re.finditer(r'\[\s*Date\.UTC\(([^)]+)\)\s*,\s*(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)\s*\]',points):
+   fields=[int(part.strip()) for part in match.group(1).split(',')]
+   if len(fields)!=6:raise ValueError('Unexpected EPA chart timestamp')
+   year,month,day,hour,minute,second=fields
+   # Date.UTC explicitly specifies UTC; do not apply the EEA reporting offset.
+   at=datetime(year,month+1,day,hour,minute,second,tzinfo=UTC)
+   value=float(match.group(2))
+   if minute==0 and second==0 and math.isfinite(value) and 0<=value<10000:
+    result[pollutant][int(at.timestamp()*1000)]=value
+ if not any(result.values()):raise ValueError('EPA station has no hourly chart readings')
+ return result
+
 def eea_rows(path):
  import duckdb
  with duckdb.connect() as con:rows=con.execute('SELECT "Pollutant","End",CAST("Value" AS DOUBLE),"Validity","AggType","Unit" FROM read_parquet(?)',[str(path)]).fetchall()
@@ -152,11 +174,15 @@ def collect(previous,now):
    station=next(s for s in roi if s['eeaCode']+'Sample' in url);jobs.append((station['code'],url,'eea'))
   if not urls:warnings.append('EPA/EEA: no current files returned')
  except Exception as error:warnings.append('EPA/EEA listing: '+type(error).__name__)
+ # EEA fills delayed/backfilled history; the EPA station chart takes precedence
+ # for current hourly means. pool.map preserves this source-priority order.
+ jobs.extend((s['code'],'https://airquality.ie/station/'+s['code'],'epa') for s in roi)
  def fetch(job):
   code,url,kind=job
   try:
    raw=download(url)
    if kind=='ni':return code,ni_rows(raw),None
+   if kind=='epa':return code,epa_rows(raw,code),None
    with tempfile.NamedTemporaryFile(suffix='.parquet') as tmp:
     tmp.write(raw);tmp.flush();return code,eea_rows(tmp.name),None
   except Exception as error:return code,None,code+': '+type(error).__name__
@@ -166,7 +192,10 @@ def collect(previous,now):
    else:
     for p,values in rows.items():updates[code][p].update(values)
  if not any(values for pollutants in updates.values() for values in pollutants.values()):raise RuntimeError('All observation sources failed; accepted snapshot retained')
- return merge_snapshot(previous,updates,now,warnings)
+ result=merge_snapshot(previous,updates,now,warnings)
+ result.setdefault('sources',{})['roiLive']='https://airquality.ie/'
+ result.setdefault('method',{})['filter']='Published non-negative hourly means from NI Air and EPA. Valid EEA observations fill historical gaps. Missing, negative and future values excluded.'
+ return result
 
 def publish(store,snapshot,pointer,now):
  validate(snapshot,now);raw=encode(snapshot);version=hashlib.sha256(raw).hexdigest()[:24]
