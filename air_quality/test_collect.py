@@ -52,4 +52,47 @@ class CollectionTests(unittest.TestCase):
    for hour in range(24):
     store=c.LocalStore(root);d=snapshot();d['stations'][0]['series']['pm25']['daily'].append(['2026-12-05',hour]);p=c.publish(store,d,p,NOW+timedelta(hours=hour));total+=store.writes
    self.assertEqual(total,48);self.assertEqual(len(list((c.Path(root)/c.PREFIX).iterdir())),3)
+
+class EPACollectionTests(unittest.TestCase):
+ def page(self,code='EPA-22'):
+  return ('''var monitor = {"code":"'''+code+'''"};
+  series: [{name: 'PM<sub>2.5</sub>',data: [
+   [Date.UTC(2026,11,7,21,0,0),7.5], [Date.UTC(2026,11,7,20,0,0),0],
+   [Date.UTC(2026,11,7,19,0,0),null], [Date.UTC(2026,11,7,18,0,0),-1],
+   [Date.UTC(2026,11,7,21,15,0),999]
+   //endforeach
+  ]}, {name: 'O<sub>3</sub>',data: [[Date.UTC(2026,6,1,12,0,0),40.3] //endforeach
+  ]}, {name: 'SO<sub>2</sub>',data: [[Date.UTC(2026,11,7,21,0,0),1.3] //endforeach
+  ]}];''').encode()
+ def test_public_hourly_means_keep_utc_zero_and_supported_pollutants(self):
+  out=c.epa_rows(self.page(),'EPA-22')
+  t=int(datetime(2026,12,7,21,tzinfo=c.UTC).timestamp()*1000)
+  self.assertEqual(out['pm25'],{t:7.5,t-c.HOUR:0.0})
+  self.assertEqual(out['o3'],{int(datetime(2026,7,1,12,tzinfo=c.UTC).timestamp()*1000):40.3})
+  self.assertNotIn('so2',out)
+ def test_changed_or_wrong_station_pages_fail_without_losing_accepted_data(self):
+  for raw in [b'<html>Unavailable</html>',self.page('EPA-23'),b'var monitor = {"code":"EPA-22"};']:
+   with self.assertRaises(ValueError):c.epa_rows(raw,'EPA-22')
+ def test_epa_current_means_override_delayed_eea_values_and_backfill_survives(self):
+  d=snapshot();d['stations'][0].update(code='EPA-22',region='roi',eeaCode='IE0028A')
+  now=datetime(2026,12,7,22,tzinfo=c.UTC);t=int(datetime(2026,12,7,21,tzinfo=c.UTC).timestamp()*1000)
+  def fetch(url,payload=None):return self.page() if 'airquality.ie/station/' in url else b'[]' if 'airqualityni.co.uk' in url else b'parquet'
+  with patch.object(c,'eea_urls',return_value=['https://example.blob.core.windows.net/IE0028ASample.parquet']),patch.object(c,'download',side_effect=fetch),patch.object(c,'eea_rows',return_value={'pm25':{t:1,t-24*c.HOUR:2}}):
+   out=c.collect(d,now)
+  rows=dict(out['stations'][0]['series']['pm25']['hourly'])
+  self.assertEqual(rows[t],7.5);self.assertEqual(rows[t-24*c.HOUR],2)
+  self.assertEqual(dict(out['stations'][0]['series']['pm25']['daily'])['2013-01-01'],4.0)
+
+class EPASourceFailureTests(unittest.TestCase):
+ def test_delayed_or_failed_roi_does_not_discard_fresh_ni_or_accepted_roi(self):
+  d=snapshot();d['stations'][0].update(code='EPA-22',region='roi',eeaCode='IE0028A')
+  old=int((NOW-timedelta(hours=12)).timestamp()*1000);new=int(NOW.timestamp()*1000)
+  d['stations'][0]['series']['pm25']['hourly']=[[old,8.0]]
+  ni=json.dumps([{'json':json.dumps({'series':[{'name':'PM2.5','data':[[new,3.0]]}]})}]).encode()
+  def fetch(url,payload=None):return b'<html>Unavailable</html>' if 'airquality.ie/station/' in url else ni
+  with patch.object(c,'eea_urls',return_value=[]),patch.object(c,'download',side_effect=fetch):out=c.collect(d,NOW)
+  self.assertEqual(out['stations'][0]['series']['pm25']['hourly'],[[old,8.0]])
+  self.assertEqual(out['stations'][1]['series']['pm25']['hourly'],[[new,3.0]])
+  self.assertTrue(any('EPA-22' in warning for warning in out['collectionWarnings']))
+
 if __name__=='__main__':unittest.main()
